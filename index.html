@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina — Atelier Photo Intelligent (Windows & Android)</title>
+  <style>
+    :root {
+      --bg: #0b0c10; --elev: #12141b; --card: #171a23; --border: rgba(255,255,255,0.09);
+      --text: #f3f4f7; --muted: #939bb0; --accent: #e5a95c; --accent2: #f5c37f; --ok: #46c889;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, rgba(229,169,92,0.12), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 80px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent2), #d48935);
+      display: flex; align-items: center; justify-content: center; font-size: 22px; color: #16120c; font-weight: 800;
+    }
+    .brand-name { font-size: 22px; font-weight: 800; }
+    .pill {
+      padding: 5px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 600;
+      background: rgba(229,169,92,0.16); color: var(--accent2); border: 1px solid rgba(229,169,92,0.35);
+    }
+
+    .hero { text-align: center; padding: 56px 0 42px; }
+    .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.15; margin-bottom: 16px; letter-spacing: -0.6px; }
+    .hero h1 span {
+      background: linear-gradient(135deg, #ffe2ad, var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 17px; max-width: 660px; margin: 0 auto 36px; }
+
+    .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; margin-bottom: 48px; }
+    .dl-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 26px; display: flex; flex-direction: column; gap: 12px;
+      transition: transform 0.16s, border-color 0.16s;
+    }
+    .dl-card:hover { transform: translateY(-3px); border-color: rgba(229,169,92,0.45); }
+    .dl-top { display: flex; align-items: center; justify-content: space-between; }
+    .dl-icon { font-size: 32px; }
+    .dl-title { font-size: 20px; font-weight: 700; }
+    .dl-meta { font-size: 13px; color: var(--muted); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 20px; border-radius: 12px; font-size: 15px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: none; margin-top: 6px;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent2), #d48935); color: #16120c; }
+    .btn-secondary { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--border); }
+    .btn:hover { filter: brightness(1.08); }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 48px; }
+    .feat {
+      background: var(--elev); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    }
+    .feat h3 { font-size: 15px; margin: 8px 0 4px; }
+    .feat p { font-size: 13px; color: var(--muted); }
+
+    .changelog {
+      background: var(--elev); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .changelog h2 { font-size: 18px; margin-bottom: 14px; color: var(--accent2); }
+    .release-item { padding: 12px 0; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
+    .release-item:first-of-type { border-top: none; }
+    .release-item strong { color: var(--text); }
+    footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 48px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <div class="logo">✦</div>
+        <div class="brand-name">Lumina</div>
+      </div>
+      <span class="pill" id="latest-pill">Chargement des versions...</span>
+    </nav>
+
+    <section class="hero">
+      <h1>Votre photothèque intelligente,<br/><span>chez vous et sur votre mobile.</span></h1>
+      <p>
+        Explorez vos dizaines de milliers de photos Windows, identifiez vos proches grâce à Gemini IA,
+        nettoyez vos doublons et fichiers corrompus, et consultez ou sauvegardez vos photos depuis Android via Tailscale.
+      </p>
+    </section>
+
+    <section class="dl-grid">
+      <div class="dl-card">
+        <div class="dl-top">
+          <span class="dl-icon">💻</span>
+          <span class="pill" id="win-ver">Windows 10 / 11 (64-bit)</span>
+        </div>
+        <div class="dl-title">Lumina pour Windows</div>
+        <div class="dl-meta" id="win-meta">Installeur complet avec mise à jour automatique en 1 clic.</div>
+        <a id="btn-dl-win" class="btn btn-primary" href="#">⬇️ Télécharger Lumina (.exe)</a>
+      </div>
+
+      <div class="dl-card">
+        <div class="dl-top">
+          <span class="dl-icon">📱</span>
+          <span class="pill" id="and-ver">Android (APK)</span>
+        </div>
+        <div class="dl-title">Lumina Mobile pour Android</div>
+        <div class="dl-meta" id="and-meta">Appairage QR Code, sauvegarde vers votre PC + Galerie PC à distance + auto-MAJ.</div>
+        <a id="btn-dl-and" class="btn btn-primary" href="#">⬇️ Télécharger Lumina Mobile (.apk)</a>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feat">
+        <div style="font-size:24px">📷</div>
+        <h3>EXIF & 50 000+ photos</h3>
+        <p>Indexation ultra-rapide, miniatures WebP à la demande, filtres par appareil et année.</p>
+      </div>
+      <div class="feat">
+        <div style="font-size:24px">✦</div>
+        <h3>Visages Gemini IA</h3>
+        <p>Analyse parallèle rapide avec validation humaine « Est-ce [Nom] ? ».</p>
+      </div>
+      <div class="feat">
+        <div style="font-size:24px">🧹</div>
+        <h3>Doublons & Corrompus</h3>
+        <p>Détection des copies exactes/similaires et fichiers corrompus avec Corbeille Windows.</p>
+      </div>
+      <div class="feat">
+        <div style="font-size:24px">🌐</div>
+        <h3>Sync Mobile + Tailscale</h3>
+        <p>Sauvegardez et consultez les photos de votre PC en 4G/5G de façon chiffrée.</p>
+      </div>
+    </section>
+
+    <section class="changelog">
+      <h2>📋 Dernières mises à jour</h2>
+      <div id="notes-container">Chargement de l'historique...</div>
+    </section>
+
+    <footer>
+      Lumina — Logiciel photo personnel • Hébergé gratuitement via GitHub Pages &amp; GitHub Releases
+    </footer>
+  </div>
+
+  <script>
+    async function loadManifest() {
+      try {
+        const res = await fetch('./latest.json?t=' + Date.now());
+        const data = await res.json();
+
+        document.getElementById('latest-pill').textContent = `Windows v${data.windows.version} • Android v${data.android.version}`;
+        document.getElementById('win-ver').textContent = `v${data.windows.version}`;
+        document.getElementById('and-ver').textContent = `v${data.android.version}`;
+
+        const btnWin = document.getElementById('btn-dl-win');
+        btnWin.href = data.windows.downloadUrl;
+        btnWin.textContent = `⬇️ Télécharger Lumina v${data.windows.version} (.exe)`;
+
+        const btnAnd = document.getElementById('btn-dl-and');
+        btnAnd.href = data.android.downloadUrl;
+        btnAnd.textContent = `⬇️ Télécharger Lumina Mobile v${data.android.version} (.apk)`;
+
+        const notesEl = document.getElementById('notes-container');
+        notesEl.innerHTML = (data.changelog || [])
+          .map((item) => `<div class="release-item"><strong>v${item.version}</strong> (${item.date}) — ${item.notes}</div>`)
+          .join('');
+      } catch {
+        document.getElementById('latest-pill').textContent = 'Prêt à publier sur GitHub Pages';
+      }
+    }
+    loadManifest();
+  </script>
+</body>
+</html>
