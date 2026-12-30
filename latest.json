@@ -1,8 +1,8 @@
 {
   "windows": {
-    "version": "1.5.0",
-    "fileName": "Lumina.Setup.1.5.0.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.5.0.exe"
+    "version": "1.5.1",
+    "fileName": "Lumina.Setup.1.5.1.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.5.1.exe"
   },
   "android": {
     "version": "1.4.0",
@@ -11,19 +11,19 @@
   },
   "changelog": [
     {
+      "version": "1.5.1",
+      "date": "2026-12-30",
+      "notes": "Barre de progression de mise à jour maintenue visible pendant TOUTE l'installation NSIS (processus enfants inclus) jusqu'à l'ouverture effective de la nouvelle fenêtre Lumina."
+    },
+    {
       "version": "1.5.0",
       "date": "2026-12-30",
-      "notes": "Boutons Renommer (photos et dossiers Windows), détection automatique et gratuite des Lieux par GPS EXIF (rubrique Lieux dans la barre latérale) + bouton ponctuel « Identifier ce lieu (Gemini) » pour monuments/paysages sans GPS, et jusqu'à 60 visages détectés par photo."
+      "notes": "Boutons Renommer (photos et dossiers Windows), détection automatique et gratuite des Lieux par GPS EXIF + bouton ponctuel « Identifier ce lieu (Gemini) », et jusqu'à 60 visages détectés par photo."
     },
     {
       "version": "1.4.0",
       "date": "2026-12-30",
-      "notes": "Relance automatique garantie après MAJ Windows, centrage parfait des cadres visages, bouton Ce n'est pas une personne + filtre anti-hallucinations, classement auto en À valider sans pause pour les visages reconnus, fenêtre À propos, démarrage auto Tailscale, logo doré Lumina sur Android."
-    },
-    {
-      "version": "1.3.0",
-      "date": "2026-12-30",
-      "notes": "Nouveau moteur neuronal de reconnaissance faciale 100 % LOCAL par empreintes biométriques 128D : gratuit, illimité, hors-ligne."
+      "notes": "Centrage parfait des cadres visages, bouton Ce n'est pas une personne + filtre anti-hallucinations, classement auto en À valider sans pause pour les visages reconnus, fenêtre À propos, démarrage auto Tailscale, logo doré Lumina sur Android."
     }
   ]
 }
