@@ -5,9 +5,9 @@
     "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.7.4.exe"
   },
   "android": {
-    "version": "1.8.0",
-    "fileName": "Lumina-Mobile-1.8.0.apk",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina-Mobile-1.8.0.apk"
+    "version": "1.8.1",
+    "fileName": "Lumina-Mobile-1.8.1.apk",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina-Mobile-1.8.1.apk"
   },
   "changelog": [
     {
