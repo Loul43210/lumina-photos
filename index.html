@@ -75,6 +75,40 @@
     .release-item { padding: 12px 0; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
     .release-item:first-of-type { border-top: none; }
     .release-item strong { color: var(--text); }
+
+    /* IDEA BOX */
+    .idea-box {
+      background: var(--card); border: 1px solid rgba(229,169,92,0.3); border-radius: 16px;
+      padding: 24px; margin-top: 28px;
+    }
+    .idea-box h2 { font-size: 19px; margin-bottom: 6px; color: var(--accent2); }
+    .idea-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .idea-form { display: flex; flex-direction: column; gap: 12px; }
+    .idea-row { display: grid; grid-template-columns: 210px 1fr; gap: 10px; }
+    .idea-form input, .idea-form select, .idea-form textarea {
+      width: 100%; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0e1017; color: var(--text);
+      font-family: inherit; font-size: 14px; outline: none;
+    }
+    .idea-form input:focus, .idea-form select:focus, .idea-form textarea:focus { border-color: var(--accent); }
+    .idea-form textarea { min-height: 92px; resize: vertical; }
+    .idea-list { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .idea-list h3 { font-size: 14.5px; color: var(--muted); margin-bottom: 10px; }
+    .idea-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 12px; border-radius: 10px; background: var(--elev);
+      border: 1px solid var(--border); margin-bottom: 8px; text-decoration: none; color: var(--text);
+      transition: border-color 0.14s;
+    }
+    .idea-item:hover { border-color: rgba(229,169,92,0.45); }
+    .idea-tag {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap;
+    }
+    .idea-tag.bug { background: rgba(239,91,91,0.18); color: #ff8a8a; }
+    .idea-tag.feat { background: rgba(229,169,92,0.18); color: var(--accent2); }
+    .idea-tag.done { background: rgba(70,200,137,0.18); color: var(--ok); }
+    @media (max-width: 640px) { .idea-row { grid-template-columns: 1fr; } }
+
     footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 48px; }
   </style>
 </head>
@@ -146,6 +180,32 @@
       <div id="notes-container">Chargement de l'historique...</div>
     </section>
 
+    <section class="idea-box" id="boite-a-idees">
+      <h2>💡 Boîte à Idées &amp; Signalement de Bugs</h2>
+      <p class="idea-sub">
+        Une idée d'amélioration pour Lumina PC ou Android, ou un bug à corriger ? Proposez-la ici — elle apparaît en direct ci-dessous !
+      </p>
+      <form class="idea-form" id="idea-form">
+        <div class="idea-row">
+          <select id="idea-type">
+            <option value="idee">💡 Idée d'évolution</option>
+            <option value="bug">🐛 Signaler un bug</option>
+          </select>
+          <input type="text" id="idea-title" required placeholder="Titre court (ex: Ajouter un mode diaporama plein écran)" />
+        </div>
+        <textarea id="idea-body" required placeholder="Décrivez votre idée ou le problème rencontré (Windows ou Android, étapes pour reproduire...)"></textarea>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <span style="font-size:12px;color:var(--muted)">Ouvre votre proposition pré-remplie sur le suivi Lumina (GitHub)</span>
+          <button type="submit" class="btn btn-primary" style="margin-top:0">✨ Envoyer dans la Boîte à Idées</button>
+        </div>
+      </form>
+
+      <div class="idea-list">
+        <h3>🗂️ Idées &amp; bugs récents de la communauté</h3>
+        <div id="ideas-feed" style="font-size:13px;color:var(--muted)">Chargement...</div>
+      </div>
+    </section>
+
     <footer>
       Lumina — Logiciel photo personnel • Hébergé gratuitement via GitHub Pages &amp; GitHub Releases
     </footer>
@@ -178,6 +238,57 @@
       }
     }
     loadManifest();
+
+    // --- BOÎTE À IDÉES & BUGS (GitHub Issues) ---
+    const REPO = 'Loul43210/lumina-photos';
+
+    document.getElementById('idea-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = document.getElementById('idea-type').value;
+      const title = document.getElementById('idea-title').value.trim();
+      const body = document.getElementById('idea-body').value.trim();
+      if (!title || !body) return;
+
+      const prefix = type === 'bug' ? '[Bug] ' : '[Idée] ';
+      const label = type === 'bug' ? 'bug' : 'enhancement';
+      const url = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(prefix + title)}&body=${encodeURIComponent(body)}&labels=${encodeURIComponent(label)}`;
+      window.open(url, '_blank', 'noopener');
+    });
+
+    async function loadCommunityIdeas() {
+      const feed = document.getElementById('ideas-feed');
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/issues?state=all&per_page=12`);
+        const issues = await res.json();
+        if (!Array.isArray(issues) || issues.length === 0) {
+          feed.innerHTML = 'Aucune idée ou bug soumis pour le moment — soyez le premier ci-dessus ! ✨';
+          return;
+        }
+        feed.innerHTML = issues
+          .filter((i) => !i.pull_request)
+          .map((i) => {
+            const isBug = (i.labels || []).some((l) => l.name === 'bug') || i.title.toLowerCase().includes('[bug]');
+            const isClosed = i.state === 'closed';
+            const tag = isClosed
+              ? '<span class="idea-tag done">✅ Réalisé / Corrigé</span>'
+              : isBug
+              ? '<span class="idea-tag bug">🐛 Bug</span>'
+              : '<span class="idea-tag feat">💡 Idée</span>';
+            const dt = new Date(i.created_at).toLocaleDateString('fr-FR');
+            return `<a class="idea-item" href="${i.html_url}" target="_blank" rel="noopener">
+              <div style="min-width:0">
+                <div style="font-weight:600;font-size:13.5px">${i.title.replace(/</g, '&lt;')}</div>
+                <div style="font-size:11.5px;color:var(--muted)">Par ${i.user?.login || 'utilisateur'} • ${dt}</div>
+              </div>
+              ${tag}
+            </a>`;
+          })
+          .join('');
+      } catch {
+        feed.innerHTML = `<a href="https://github.com/${REPO}/issues" target="_blank" rel="noopener" style="color:var(--accent2)">Voir toutes les idées & bugs sur GitHub →</a>`;
+      }
+    }
+    loadCommunityIdeas();
   </script>
 </body>
 </html>
