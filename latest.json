@@ -1,8 +1,8 @@
 {
   "windows": {
-    "version": "1.7.0",
-    "fileName": "Lumina.Setup.1.7.0.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.7.0.exe"
+    "version": "1.7.1",
+    "fileName": "Lumina.Setup.1.7.1.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.7.1.exe"
   },
   "android": {
     "version": "1.6.1",
@@ -10,6 +10,11 @@
     "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina-Mobile-1.6.1.apk"
   },
   "changelog": [
+    {
+      "version": "1.7.1",
+      "date": "2026-12-30",
+      "notes": "Encadrement manuel d'un visage directement sur la photo (bouton ➕ Encadrer un visage) avec découpe automatique de la miniature et apprentissage biométrique 128D, plus barre inférieure de la visionneuse alignée sur une seule ligne."
+    },
     {
       "version": "1.7.0",
       "date": "2026-12-30",
