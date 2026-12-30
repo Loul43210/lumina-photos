@@ -1,0 +1,29 @@
+{
+  "windows": {
+    "version": "1.2.0",
+    "fileName": "Lumina.Setup.1.2.0.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.2.0.exe"
+  },
+  "android": {
+    "version": "1.2.0",
+    "fileName": "Lumina-Mobile-1.2.0.apk",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina-Mobile-1.2.0.apk"
+  },
+  "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-30",
+      "notes": "Mode interactif IA (pause sur chaque visage encadré en couleur + onglet Inconnus), correctif détection Gemini + bouton Tester la clé, barre d'avancement visuelle pendant les MAJ Windows, et site officiel + APK Android."
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-12-30",
+      "notes": "Consultation de la galerie PC depuis Lumina Mobile (filtres dossiers/personnes, visionneuse tactile + téléchargement)."
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-30",
+      "notes": "Sync Mobile Android avec QR Code + détection auto Tailscale, et analyse IA Gemini accélérée ×8."
+    }
+  ]
+}
