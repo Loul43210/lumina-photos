@@ -1,15 +1,20 @@
 {
   "windows": {
-    "version": "1.2.0",
-    "fileName": "Lumina.Setup.1.2.0.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.2.0.exe"
+    "version": "1.2.1",
+    "fileName": "Lumina.Setup.1.2.1.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.2.1.exe"
   },
   "android": {
     "version": "1.2.0",
     "fileName": "Lumina-Mobile-1.2.0.apk",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina-Mobile-1.2.0.apk"
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/download/v1.2.0/Lumina-Mobile-1.2.0.apk"
   },
   "changelog": [
+    {
+      "version": "1.2.1",
+      "date": "2026-12-30",
+      "notes": "Badge vert IA en haut à gauche sur les miniatures et dans le bandeau de la visionneuse, + bouton « Ré-analyser (poussée) » en haute résolution 1536px avec Gemini 4 Neon."
+    },
     {
       "version": "1.2.0",
       "date": "2026-12-30",
@@ -19,11 +24,6 @@
       "version": "1.1.1",
       "date": "2026-12-30",
       "notes": "Consultation de la galerie PC depuis Lumina Mobile (filtres dossiers/personnes, visionneuse tactile + téléchargement)."
-    },
-    {
-      "version": "1.1.0",
-      "date": "2026-12-30",
-      "notes": "Sync Mobile Android avec QR Code + détection auto Tailscale, et analyse IA Gemini accélérée ×8."
     }
   ]
 }
