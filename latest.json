@@ -1,15 +1,20 @@
 {
   "windows": {
-    "version": "1.7.5",
-    "fileName": "Lumina.Setup.1.7.5.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.7.5.exe"
+    "version": "1.8.0",
+    "fileName": "Lumina.Setup.1.8.0.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.8.0.exe"
   },
   "android": {
-    "version": "1.8.1",
-    "fileName": "Lumina-Mobile-1.8.1.apk",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina-Mobile-1.8.1.apk"
+    "version": "1.9.0",
+    "fileName": "Lumina-Mobile-1.9.0.apk",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina-Mobile-1.9.0.apk"
   },
   "changelog": [
+    {
+      "version": "1.8.0",
+      "date": "2026-12-30",
+      "notes": "Veille discrète de Lumina au démarrage de Windows (icône près de l'horloge pour transférer même fenêtre fermée) + Dossier tampon en ligne Google Drive (conservation 14 jours, synchronisation automatique au lancement de Lumina PC quand le PC était éteint)."
+    },
     {
       "version": "1.7.5",
       "date": "2026-12-30",
