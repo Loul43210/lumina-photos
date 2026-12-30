@@ -1,8 +1,8 @@
 {
   "windows": {
-    "version": "1.7.3",
-    "fileName": "Lumina.Setup.1.7.3.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.7.3.exe"
+    "version": "1.7.4",
+    "fileName": "Lumina.Setup.1.7.4.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.7.4.exe"
   },
   "android": {
     "version": "1.8.0",
@@ -10,6 +10,11 @@
     "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina-Mobile-1.8.0.apk"
   },
   "changelog": [
+    {
+      "version": "1.7.4",
+      "date": "2026-12-30",
+      "notes": "Correctif de l'erreur 'loadPendingFaces is not defined' lors de l'identification d'une personne depuis la visionneuse."
+    },
     {
       "version": "1.7.3",
       "date": "2026-12-30",
