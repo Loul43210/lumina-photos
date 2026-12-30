@@ -1,29 +1,29 @@
 {
   "windows": {
-    "version": "1.5.1",
-    "fileName": "Lumina.Setup.1.5.1.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.5.1.exe"
+    "version": "1.6.0",
+    "fileName": "Lumina.Setup.1.6.0.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.6.0.exe"
   },
   "android": {
-    "version": "1.4.0",
-    "fileName": "Lumina-Mobile-1.4.0.apk",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/download/v1.4.0/Lumina-Mobile-1.4.0.apk"
+    "version": "1.6.0",
+    "fileName": "Lumina-Mobile-1.6.0.apk",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina-Mobile-1.6.0.apk"
   },
   "changelog": [
     {
+      "version": "1.6.0",
+      "date": "2026-12-30",
+      "notes": "Correctif affichage des photos PC sur Android (androidScheme http), marges natives Android 15 (zéro chevauchement haut/bas), sauvegarde d'un dossier complet du téléphone + topage permanent anti-recopie (PC & téléphone) même après déplacement des photos."
+    },
+    {
       "version": "1.5.1",
       "date": "2026-12-30",
-      "notes": "Barre de progression de mise à jour maintenue visible pendant TOUTE l'installation NSIS (processus enfants inclus) jusqu'à l'ouverture effective de la nouvelle fenêtre Lumina."
+      "notes": "Barre de progression de mise à jour maintenue visible pendant toute l'installation jusqu'à l'ouverture de la nouvelle fenêtre Lumina."
     },
     {
       "version": "1.5.0",
       "date": "2026-12-30",
-      "notes": "Boutons Renommer (photos et dossiers Windows), détection automatique et gratuite des Lieux par GPS EXIF + bouton ponctuel « Identifier ce lieu (Gemini) », et jusqu'à 60 visages détectés par photo."
-    },
-    {
-      "version": "1.4.0",
-      "date": "2026-12-30",
-      "notes": "Centrage parfait des cadres visages, bouton Ce n'est pas une personne + filtre anti-hallucinations, classement auto en À valider sans pause pour les visages reconnus, fenêtre À propos, démarrage auto Tailscale, logo doré Lumina sur Android."
+      "notes": "Boutons Renommer (photos et dossiers Windows), détection automatique et gratuite des Lieux par GPS EXIF + bouton ponctuel Identifier ce lieu, et jusqu'à 60 visages détectés par photo."
     }
   ]
 }
