@@ -1,29 +1,34 @@
 {
   "windows": {
-    "version": "1.6.0",
-    "fileName": "Lumina.Setup.1.6.0.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.6.0.exe"
+    "version": "1.7.0",
+    "fileName": "Lumina.Setup.1.7.0.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.7.0.exe"
   },
   "android": {
-    "version": "1.6.0",
-    "fileName": "Lumina-Mobile-1.6.0.apk",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina-Mobile-1.6.0.apk"
+    "version": "1.6.1",
+    "fileName": "Lumina-Mobile-1.6.1.apk",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina-Mobile-1.6.1.apk"
   },
   "changelog": [
     {
+      "version": "1.7.0",
+      "date": "2026-12-30",
+      "notes": "Éditeur photo intégré (tourner, miroir, rogner/recadrer avec ratios et retouche créative par IA — toujours enregistrée en copie sans jamais écraser l'original), sélection par plage Shift + clic comme dans Windows, double-clic sur la barre des fenêtres pour passer en plein écran, installateur automatique 1-clic avec barre de progression native Windows + redémarrage automatique, double-clic sur tous les visages pour ouvrir la photo en grand, et transfert Android 4× plus rapide."
+    },
+    {
+      "version": "1.6.1",
+      "date": "2026-12-30",
+      "notes": "Double-clic sur un visage à nommer/valider pour ouvrir la photo en grand, affichage du dossier d'origine pendant la reconnaissance faciale, bouton Tout sélectionner / Tout désélectionner (PC & Android), file séquentielle fiable pour la reconnaissance des visages sur les photos reçues depuis Android, et fin des mentions « Analyse IA »."
+    },
+    {
       "version": "1.6.0",
       "date": "2026-12-30",
-      "notes": "Correctif affichage des photos PC sur Android (androidScheme http), marges natives Android 15 (zéro chevauchement haut/bas), sauvegarde d'un dossier complet du téléphone + topage permanent anti-recopie (PC & téléphone) même après déplacement des photos."
+      "notes": "Correctif affichage des photos PC sur Android (androidScheme http), marges natives Android 15 (zéro chevauchement haut/bas), sauvegarde d'un dossier complet du téléphone + topage permanent anti-recopie."
     },
     {
       "version": "1.5.1",
       "date": "2026-12-30",
       "notes": "Barre de progression de mise à jour maintenue visible pendant toute l'installation jusqu'à l'ouverture de la nouvelle fenêtre Lumina."
-    },
-    {
-      "version": "1.5.0",
-      "date": "2026-12-30",
-      "notes": "Boutons Renommer (photos et dossiers Windows), détection automatique et gratuite des Lieux par GPS EXIF + bouton ponctuel Identifier ce lieu, et jusqu'à 60 visages détectés par photo."
     }
   ]
 }
