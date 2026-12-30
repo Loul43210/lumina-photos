@@ -1,8 +1,8 @@
 {
   "windows": {
-    "version": "1.7.1",
-    "fileName": "Lumina.Setup.1.7.1.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.7.1.exe"
+    "version": "1.7.2",
+    "fileName": "Lumina.Setup.1.7.2.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.7.2.exe"
   },
   "android": {
     "version": "1.6.1",
@@ -10,6 +10,11 @@
     "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina-Mobile-1.6.1.apk"
   },
   "changelog": [
+    {
+      "version": "1.7.2",
+      "date": "2026-12-30",
+      "notes": "Synchronisation instantanée entre la visionneuse et l'onglet Personnes (affiche toujours les propositions à jour au double-clic, disparaît immédiatement dès validation/nommage sans erreur 'Nom de personne requis'), et correctif de chargement d'image dans l'éditeur photo."
+    },
     {
       "version": "1.7.1",
       "date": "2026-12-30",
