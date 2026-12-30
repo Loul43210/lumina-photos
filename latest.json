@@ -1,8 +1,8 @@
 {
   "windows": {
-    "version": "1.7.4",
-    "fileName": "Lumina.Setup.1.7.4.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.7.4.exe"
+    "version": "1.7.5",
+    "fileName": "Lumina.Setup.1.7.5.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.7.5.exe"
   },
   "android": {
     "version": "1.8.1",
@@ -10,6 +10,11 @@
     "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina-Mobile-1.8.1.apk"
   },
   "changelog": [
+    {
+      "version": "1.7.5",
+      "date": "2026-12-30",
+      "notes": "Boutons de rotation directe ↶ et ↷ dans la barre du bas de la visionneuse pour remettre une photo à l'endroit en 1 clic (fait aussi pivoter automatiquement les cadres visages et la miniature)."
+    },
     {
       "version": "1.7.4",
       "date": "2026-12-30",
