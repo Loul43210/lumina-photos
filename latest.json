@@ -1,8 +1,8 @@
 {
   "windows": {
-    "version": "1.9.7",
-    "fileName": "Albeor.Setup.1.9.7.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.7.exe"
+    "version": "1.9.8",
+    "fileName": "Albeor.Setup.1.9.8.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.8.exe"
   },
   "android": {
     "version": "2.1.0",
@@ -10,6 +10,11 @@
     "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.1.0.apk"
   },
   "changelog": [
+    {
+      "version": "1.9.8 (PC) & Web App iOS",
+      "date": "2026-12-31",
+      "notes": "Correctif de la mise en pause lors d'une mise à jour (arrête instantanément Corrompus + Visages sans bloquer à 10 %), et nouvelle Web App gratuite Albéor pour iPhone / iPad (installable sur l'écran d'accueil Safari)."
+    },
     {
       "version": "1.9.7 (PC)",
       "date": "2026-12-31",
