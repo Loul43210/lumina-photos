@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Albéor" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <meta name="theme-color" content="#0b0c10" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Albéor Mobile</title>
+  <style>
+    :root {
+      --bg: #0b0c10; --card: #151822; --elev: #11131b; --border: rgba(255,255,255,0.09);
+      --text: #f3f4f7; --muted: #939bb0; --accent: #e5a95c; --accent2: #f5c37f;
+      --ok: #46c889; --err: #ef5b5b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: calc(14px + env(safe-area-inset-top)) 12px calc(84px + env(safe-area-inset-bottom));
+      max-width: 640px; margin: 0 auto;
+    }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #f5c37f, #d48935);
+      display: flex; align-items: center; justify-content: center; font-size: 18px; color: #16120c; font-weight: 800;
+    }
+    h1 { font-size: 18px; }
+    .sub { font-size: 11.5px; color: var(--muted); }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+      border-radius: 99px; font-size: 11.5px; font-weight: 600;
+      background: rgba(255,255,255,0.06); color: var(--muted);
+    }
+    .status-pill.ok { background: rgba(70,200,137,0.16); color: var(--ok); }
+    .status-pill.err { background: rgba(239,91,91,0.16); color: var(--err); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px; margin-bottom: 14px;
+    }
+    .card h2 { font-size: 15px; margin-bottom: 10px; color: var(--accent2); }
+    label { display: block; font-size: 12.5px; color: var(--muted); margin: 10px 0 5px; }
+    input[type="text"], input[type="search"], select {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0e1017; color: var(--text); font-size: 14px; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+    .btn {
+      width: 100%; padding: 12px; border-radius: 11px; border: none;
+      font-size: 14.5px; font-weight: 700; cursor: pointer; margin-top: 10px;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent2), #d48935); color: #16120c; }
+    .btn-secondary { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
+    .btn:disabled { opacity: 0.45; }
+    .check-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 13.5px; }
+    .check-row input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .progress-track {
+      width: 100%; height: 8px; background: rgba(255,255,255,0.1);
+      border-radius: 99px; overflow: hidden; margin-top: 12px; display: none;
+    }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--ok)); transition: width 0.2s; }
+    .log { font-size: 12.5px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+    .guide { font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .guide ol { padding-left: 18px; margin-top: 8px; }
+    .guide li { margin-bottom: 6px; }
+    .guide a { color: var(--accent2); }
+    #qr-video { width: 100%; border-radius: 10px; display: none; margin-top: 10px; background: #000; }
+
+    /* GALLERY */
+    .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 10px; }
+    .m-tree-panel {
+      display: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; margin-bottom: 10px; max-height: 260px; overflow-y: auto;
+    }
+    .m-tree-row {
+      display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px;
+      font-size: 13px; color: var(--text); cursor: pointer;
+    }
+    .m-tree-row.active { background: rgba(245,195,127,0.2); color: var(--accent2); font-weight: 700; }
+    .m-tree-chev { width: 20px; text-align: center; color: var(--accent2); font-weight: 700; flex-shrink: 0; }
+    .m-tree-spacer { width: 20px; flex-shrink: 0; }
+    .people-strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 10px; }
+    .p-chip {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      background: none; border: none; color: var(--muted); cursor: pointer; flex-shrink: 0; width: 62px;
+    }
+    .p-chip img, .p-chip .p-init {
+      width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--border); background: var(--card);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--accent2);
+    }
+    .p-chip.active img, .p-chip.active .p-init { border-color: var(--accent2); }
+    .p-chip.active { color: var(--accent2); font-weight: 600; }
+    .p-chip span { font-size: 11px; max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .gal-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .filter-pills { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .fpill {
+      padding: 5px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 600;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--muted); cursor: pointer;
+    }
+    .fpill.active { background: rgba(245,195,127,0.22); border-color: var(--accent2); color: var(--accent2); }
+    .dl-folder-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .m-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .m-tile {
+      position: relative; aspect-ratio: 1 / 1; background: var(--card);
+      border-radius: 6px; overflow: hidden; cursor: pointer;
+    }
+    .m-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .m-tile.p-selected { outline: 2.5px solid var(--accent2); outline-offset: -2px; }
+    .p-chk {
+      position: absolute; top: 5px; left: 5px; width: 22px; height: 22px;
+      border-radius: 50%; border: 2px solid rgba(255,255,255,0.85);
+      background: rgba(0,0,0,0.45); color: #16120c; font-size: 13px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .m-tile.p-selected .p-chk { background: var(--accent2); border-color: var(--accent2); }
+    .p-done-badge {
+      position: absolute; top: 5px; right: 5px; padding: 2px 6px; border-radius: 99px;
+      background: rgba(30, 150, 90, 0.92); color: #fff; font-size: 10px; font-weight: 700;
+    }
+
+    /* MOBILE LIGHTBOX */
+    .m-lightbox {
+      position: fixed; inset: 0; background: rgba(5,6,9,0.97); z-index: 200;
+      display: none; flex-direction: column;
+    }
+    .m-lb-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+    }
+    .m-lb-stage {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 8px;
+    }
+    .m-lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
+    .m-lb-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 40px; height: 56px; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(18,20,28,0.65); color: #fff; font-size: 26px; cursor: pointer;
+    }
+    .m-lb-prev { left: 8px; }
+    .m-lb-next { right: 8px; }
+    .m-lb-info {
+      padding: 12px 16px 18px; background: var(--elev); border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted); line-height: 1.5;
+    }
+    .m-lb-info strong { color: var(--text); }
+
+    /* UPDATE BANNER */
+    .m-update-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(135deg, rgba(245,195,127,0.22), rgba(212,137,53,0.28));
+      border: 1px solid var(--accent2); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
+      font-size: 13px; color: #fff3dc;
+    }
+    .m-update-banner a {
+      background: linear-gradient(135deg, var(--accent2), #d48935); color: #16120c;
+      padding: 6px 12px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 12.5px; white-space: nowrap;
+    }
+
+    /* BOTTOM NAV BAR */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      height: calc(64px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+      background: rgba(15, 17, 24, 0.96); backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center; z-index: 100;
+    }
+    .bnav-btn {
+      background: none; border: none; color: var(--muted); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 11px; font-weight: 600; padding: 6px 16px;
+    }
+    .bnav-btn .ico { font-size: 20px; }
+    .bnav-btn.active { color: var(--accent2); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">✦</div>
+      <div>
+        <h1>Albéor Mobile</h1>
+        <div class="sub" id="pc-sub">Photothèque personnelle</div>
+      </div>
+    </div>
+    <span class="status-pill" id="conn-pill">Non connecté</span>
+  </header>
+  <div id="ios-install-hint" style="display:none;background:rgba(229,169,92,0.14);border:1px solid rgba(229,169,92,0.4);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:12.5px;color:#fff3dc;line-height:1.45">
+    <strong>🍎 Installer Albéor sur votre iPhone / iPad (100 % Gratuit) :</strong><br/>
+    Dans <strong>Safari</strong>, appuyez sur <strong>Partager (⬆️)</strong> en bas puis sur <strong>« Sur l'écran d'accueil »</strong>. L'icône dorée Albéor s'installera en plein écran sans jamais expirer !
+  </div>
+
+  <!-- AUTOMATIC ANDROID APK UPDATE BANNER -->
+  <div id="m-update-banner" class="m-update-banner">
+    <span id="m-update-text">✨ Nouvelle version disponible !</span>
+    <a id="m-update-link" href="#" download>⬇️ Mettre à jour</a>
+  </div>
+
+  <!-- TAB 1: PC GALLERY -->
+  <section id="tab-gallery" class="tab-panel">
+    <input type="search" id="gal-search" placeholder="🔍 Rechercher (nom, appareil, personne, dossier)..." />
+    <div class="filter-row">
+      <button class="btn btn-secondary" id="btn-gal-folder-tree" style="margin-top:0;padding:9px 10px;font-size:13px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">📁 Tous les dossiers ▾</button>
+      <select id="gal-person"><option value="">👤 Toutes les personnes</option></select>
+    </div>
+    <select id="gal-folder" style="display:none"><option value="">📁 Tous les dossiers</option></select>
+    <div id="m-folder-tree-panel" class="m-tree-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px">
+        <strong style="font-size:12.5px;color:var(--accent2)">📁 Dossiers du PC</strong>
+        <button class="btn btn-secondary" id="btn-m-tree-toggle-all" style="width:auto;padding:4px 9px;font-size:11.5px;margin-top:0">⊟ Tout replier</button>
+      </div>
+      <div id="m-folder-tree-list"></div>
+    </div>
+    <div id="people-strip" class="people-strip"></div>
+    <div id="gal-dl-bar" class="dl-folder-bar">
+      <div style="flex:1;min-width:140px">
+        <div id="gal-dl-title" style="font-size:12.5px;font-weight:700;color:var(--accent2)">📁 Dossier sélectionné</div>
+        <div id="gal-dl-log" style="font-size:11.5px;color:var(--muted);margin-top:2px">Téléchargez toutes les photos sur votre téléphone</div>
+        <div class="progress-track" id="gal-dl-track" style="margin-top:6px"><div class="progress-fill" id="gal-dl-fill"></div></div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-primary" id="btn-dl-folder" style="width:auto;padding:8px 12px;font-size:12.5px;margin-top:0">⬇️ Tout télécharger</button>
+        <button class="btn btn-secondary" id="btn-dl-stop" style="width:auto;padding:8px 10px;font-size:12px;margin-top:0;display:none">⏹️ Arrêter</button>
+      </div>
+    </div>
+    <div class="gal-meta">
+      <span id="gal-count">0 photos</span>
+      <span id="gal-refresh" style="color:var(--accent2);cursor:pointer">↻ Actualiser</span>
+    </div>
+    <div id="m-grid" class="m-grid"></div>
+    <button class="btn btn-secondary" id="btn-gal-more" style="display:none">Charger plus de photos</button>
+  </section>
+
+  <!-- TAB 2: UPLOAD / BACKUP -->
+  <section id="tab-upload" class="tab-panel">
+    <div class="card">
+      <h2>📤 Sauvegarder mes photos sur le PC</h2>
+      <label>Dossier de destination sur Windows</label>
+      <select id="sel-folder"></select>
+      <label>Créer un sous-dossier (optionnel)</label>
+      <input type="text" id="inp-subfolder" placeholder="Ex: Vacances Été 2026" />
+      <label class="check-row">
+        <input type="checkbox" id="chk-ai" checked />
+        <span>Lancer automatiquement la reconnaissance des visages sur le PC</span>
+      </label>
+      <input type="file" id="file-picker" accept="image/*" multiple style="display:none" />
+      <input type="file" id="folder-picker" webkitdirectory directory multiple accept="image/*" style="display:none" />
+
+      <!-- NATIVE PHONE PHOTO GALLERY (ANDROID APK) -->
+      <div id="native-phone-gallery" style="display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+          <strong style="font-size:13.5px;color:var(--accent2)">📱 Photos de votre téléphone</strong>
+          <button class="btn btn-secondary" id="btn-phone-reload" style="width:auto;padding:5px 10px;font-size:12px;margin-top:0">↻ Actualiser</button>
+        </div>
+
+        <div id="native-perm-box" style="display:none;text-align:center;padding:12px 0">
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px">
+            Autorisez Albéor à lire vos photos pour afficher vos albums, filtrer les photos déjà transférées et tout sélectionner en 1 clic.
+          </p>
+          <button class="btn btn-primary" id="btn-native-grant">🔓 Autoriser l'accès aux photos</button>
+        </div>
+
+        <div id="native-grid-panel" style="display:none">
+          <select id="phone-album-select" style="margin-bottom:8px"><option value="">📁 Tous les albums</option></select>
+
+          <div class="filter-pills" id="phone-filter-pills">
+            <button class="fpill active" data-pfilter="all">Toutes (<span id="pf-all">0</span>)</button>
+            <button class="fpill" data-pfilter="pending">À transférer (<span id="pf-pending">0</span>)</button>
+            <button class="fpill" data-pfilter="done">Transférées (<span id="pf-done">0</span>)</button>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+            <span id="phone-sel-count" style="font-size:12.5px;color:var(--accent2);font-weight:600">0 sélectionnée(s)</span>
+            <button class="btn btn-secondary" id="btn-phone-toggle-all" style="width:auto;padding:6px 10px;font-size:12px;margin-top:0">☑️ Tout sélectionner</button>
+          </div>
+
+          <button class="btn btn-primary" id="btn-phone-upload" style="margin-top:0;margin-bottom:10px" disabled>🚀 Transférer la sélection (0)</button>
+
+          <div id="phone-grid" class="m-grid"></div>
+          <button class="btn btn-secondary" id="btn-phone-more" style="display:none">Afficher plus de photos</button>
+        </div>
+      </div>
+
+      <!-- FALLBACK SYSTEM PICKERS -->
+      <div id="fallback-pickers" style="margin-top:10px">
+        <button class="btn btn-primary" id="btn-pick-folder">📁 Sauvegarder un dossier complet</button>
+        <button class="btn btn-secondary" id="btn-pick-photos">🖼️ Choisir des photos précises</button>
+      </div>
+
+      <!-- PENDING SELECTION LIST WITH FILTERS & SELECT ALL / DESELECT ALL -->
+      <div id="up-queue-box" style="display:none;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+        <div class="filter-pills" id="up-filter-pills">
+          <button class="fpill active" data-ufilter="all">Toutes (<span id="uf-all">0</span>)</button>
+          <button class="fpill" data-ufilter="pending">À transférer (<span id="uf-pending">0</span>)</button>
+          <button class="fpill" data-ufilter="done">Déjà transférées (<span id="uf-done">0</span>)</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+          <span id="up-queue-count" style="font-size:12.5px;color:var(--accent2);font-weight:600">0 sélectionnée(s)</span>
+          <button class="btn btn-secondary" id="btn-up-toggle-all" style="width:auto;padding:6px 10px;font-size:12px;margin-top:0">☑️ Tout sélectionner</button>
+        </div>
+        <div id="up-queue-list" style="max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;margin-bottom:8px"></div>
+        <button class="btn btn-primary" id="btn-start-upload">🚀 Envoyer les photos sélectionnées</button>
+      </div>
+      <div class="progress-track" id="up-track"><div class="progress-fill" id="up-fill"></div></div>
+      <div class="log" id="up-log"></div>
+      <div class="log" id="top-stats-log" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+        ✓ Anti-recopie actif : les photos déjà copiées sont « topées » définitivement (même si vous les déplacez dans un autre dossier sur votre PC).
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CONNECTION & TAILSCALE -->
+  <section id="tab-connect" class="tab-panel active">
+    <div class="card">
+      <h2>🔗 Appairage avec votre PC Albéor</h2>
+      <button class="btn btn-secondary" id="btn-scan-qr">📷 Scanner le QR Code de Albéor PC</button>
+      <video id="qr-video" playsinline></video>
+      <label>Adresse du PC (Wi-Fi ou Tailscale)</label>
+      <input type="text" id="inp-url" placeholder="http://100.x.y.z:3848" />
+      <label>Code d'appairage (Jeton)</label>
+      <input type="text" id="inp-token" placeholder="Rempli automatiquement par le QR Code" />
+      <button class="btn btn-primary" id="btn-connect">Se connecter au PC</button>
+    </div>
+
+    <div class="card">
+      <h2>🔄 Site web &amp; Mise à jour automatique</h2>
+      <label>Adresse du site Albéor (téléchargements &amp; MAJ Android)</label>
+      <input type="text" id="inp-site-url" placeholder="https://votre-pseudo.github.io/lumina-photos" />
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn btn-secondary" id="btn-check-apk-update" style="margin-top:0">🔄 Vérifier MAJ</button>
+        <a class="btn btn-primary" id="btn-mobile-site-link" href="#" target="_blank" rel="noopener" style="margin-top:0;text-align:center;text-decoration:none;display:none">🌐 Ouvrir le site</a>
+      </div>
+      <div class="log" id="apk-ver-log">Version installée : v2.1.0</div>
+    </div>
+
+    
+    <div class="card">
+      <h2>☁️ Dossier tampon Google Drive (iPhone / iPad)</h2>
+      <div class="guide" style="margin-bottom:8px">
+        Permet d'envoyer les photos de votre iPhone/iPad directement vers votre PC (même PC éteint et en 4G/5G HTTPS) via votre dossier tampon Google Drive 14 jours.
+      </div>
+      <label>URL du script Google Drive (depuis Albéor PC → Sync Mobile)</label>
+      <input type="text" id="inp-ios-relay" placeholder="https://script.google.com/macros/s/.../exec" />
+      <button class="btn btn-secondary" id="btn-save-ios-relay">💾 Enregistrer le tampon Google Drive</button>
+      <div class="log" id="ios-relay-log"></div>
+    </div>
+    <div class="card">
+      <h2>ℹ️ À propos de Albéor Mobile</h2>
+      <div class="guide">
+        <strong>Application :</strong> Albéor Mobile (Android)<br/>
+        <strong>Éditeur :</strong> Claude Mahinc (Loul43210)<br/>
+        <strong>Version :</strong> v2.1.0<br/>
+        <strong>Mise en service :</strong> 30 décembre 2026<br/>
+        <strong>Dernière MAJ :</strong> 31 décembre 2026<br/>
+        <strong>Site officiel :</strong> <a href="https://loul43210.github.io/lumina-photos" target="_blank">loul43210.github.io/lumina-photos</a><br/>
+        <strong>Tutoriel imagé :</strong> <a href="https://loul43210.github.io/lumina-photos/tutoriel.html" target="_blank">📖 Ouvrir le guide complet</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🌐 Accès Internet sécurisé (Tailscale)</h2>
+      <div class="guide">
+        Pour consulter et sauvegarder vos photos même en <strong>4G / 5G hors de chez vous</strong> :
+        <ol>
+          <li>Installez <strong>Tailscale</strong> sur Android :
+            <br /><a href="https://play.google.com/store/apps/details?id=com.tailscale.ipn" target="_blank">📲 Télécharger Tailscale (Google Play)</a>
+          </li>
+          <li>Installez <strong>Tailscale</strong> sur votre PC Windows (lien dans Albéor PC → <em>Sync Mobile</em>).</li>
+          <li>Connectez-vous avec le <strong>même compte Google</strong> sur les deux appareils et activez Tailscale.</li>
+          <li>Rescannez le QR Code dans Albéor PC : votre adresse privée <code>100.x.y.z</code> est utilisée automatiquement !</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULLSCREEN PHOTO VIEWER -->
+  <div id="m-lightbox" class="m-lightbox">
+    <div class="m-lb-top">
+      <button class="btn-secondary" id="m-lb-close" style="padding:6px 12px;border-radius:8px">✕ Fermer</button>
+      <span id="m-lb-counter" style="font-size:13px;color:var(--muted)">1 / 1</span>
+      <a id="m-lb-download" class="btn-primary" style="padding:6px 12px;border-radius:8px;text-decoration:none;font-size:13px" download>⬇️ Enregistrer</a>
+    </div>
+    <div class="m-lb-stage" id="m-lb-stage">
+      <button class="m-lb-nav m-lb-prev" id="m-lb-prev">‹</button>
+      <img id="m-lb-img" alt="Photo" />
+      <button class="m-lb-nav m-lb-next" id="m-lb-next">›</button>
+    </div>
+    <div class="m-lb-info" id="m-lb-info"></div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="bnav-btn" data-tab="gallery"><span class="ico">🖼️</span><span>Galerie PC</span></button>
+    <button class="bnav-btn" data-tab="upload"><span class="ico">📤</span><span>Sauvegarder</span></button>
+    <button class="bnav-btn active" data-tab="connect"><span class="ico">⚙️</span><span>Connexion</span></button>
+  </nav>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+    const app = {
+      cfg: JSON.parse(localStorage.getItem('lumina_mobile_cfg') || '{}'),
+      connected: false,
+      photos: [],
+      total: 0,
+      hasMore: false,
+      lbIdx: -1,
+    };
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('token')) {
+      app.cfg.token = params.get('token');
+      app.cfg.url = location.origin;
+      localStorage.setItem('lumina_mobile_cfg', JSON.stringify(app.cfg));
+    }
+    if (app.cfg.url) $('#inp-url').value = app.cfg.url;
+    if (app.cfg.token) $('#inp-token').value = app.cfg.token;
+
+    function switchTab(name) {
+      $$('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${name}`));
+      $$('.bnav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+      if (name === 'gallery' && app.connected && app.photos.length === 0) loadMobilePhotos(false);
+      if (name === 'upload' && window.Capacitor?.Plugins?.LocalMedia && !phoneGal.loaded) {
+        initNativePhoneGallery();
+      }
+    }
+    $$('.bnav-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    function setPill(text, cls) {
+      const p = $('#conn-pill');
+      p.textContent = text;
+      p.className = 'status-pill ' + (cls || '');
+    }
+
+    function authUrl(path) {
+      const sep = path.includes('?') ? '&' : '?';
+      return `${app.cfg.url}${path}${sep}token=${encodeURIComponent(app.cfg.token)}`;
+    }
+
+    async function apiMobile(path) {
+      const res = await fetch(`${app.cfg.url}${path}`, {
+        headers: { 'X-Lumina-Token': app.cfg.token },
+      });
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (!ct.includes('application/json')) {
+        throw new Error(`Votre Albéor PC doit être mis à jour en v1.4.0 (réponse non-JSON sur ${path}).`);
+      }
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Erreur serveur');
+      return data;
+    }
+
+    async function connectToPc() {
+      const url = $('#inp-url').value.trim().replace(/\/+$/, '');
+      const token = $('#inp-token').value.trim();
+      if (!url || !token) return alert('Renseignez l’adresse du PC et le code (ou scannez le QR Code).');
+      app.cfg = { url, token };
+      setPill('Connexion...', '');
+      try {
+        const data = await apiMobile('/api/mobile/ping');
+        if (data.relayUrl) {
+          app.cfg.relayUrl = data.relayUrl;
+          app.cfg.relayRetentionDays = data.relayRetentionDays || 14;
+        }
+        localStorage.setItem('lumina_mobile_cfg', JSON.stringify(app.cfg));
+        app.connected = true;
+        setPill(`✓ ${data.pcName}`, 'ok');
+        $('#pc-sub').textContent = `Connecté à ${data.pcName}`;
+        $('#chk-ai').checked = data.autoAiScan !== false;
+
+        const savedDest = localStorage.getItem('lumina_last_dest_folder') || '';
+        const folderList = data.folders || [];
+        if (folderList.length) {
+          localStorage.setItem('lumina_cached_folders', JSON.stringify(folderList));
+        }
+        const hasSavedDest = savedDest && folderList.some((f) => f.path === savedDest);
+        const preferredFolder = hasSavedDest ? savedDest : data.defaultFolder;
+
+        $('#sel-folder').innerHTML = folderList
+          .map((f) => `<option value="${f.path.replace(/"/g, '&quot;')}" ${f.path === preferredFolder ? 'selected' : ''}>📁 ${f.name}</option>`)
+          .join('');
+        if (preferredFolder) $('#sel-folder').value = preferredFolder;
+
+        await loadMobileFilters();
+        await loadMobilePhotos(false);
+        switchTab('gallery');
+      } catch (err) {
+        app.connected = false;
+        if (app.cfg.relayUrl) {
+          setPill('☁️ Tampon Drive', 'ok');
+          $('#pc-sub').textContent = 'PC éteint — tampon Google Drive prêt';
+          populateCachedFolders();
+        } else {
+          setPill('Hors ligne', 'err');
+          alert('Impossible de joindre Albéor PC : ' + err.message);
+        }
+      }
+    }
+
+    function populateCachedFolders() {
+      try {
+        const folderList = JSON.parse(localStorage.getItem('lumina_cached_folders') || '[]');
+        const savedDest = localStorage.getItem('lumina_last_dest_folder') || '';
+        if (folderList.length) {
+          $('#sel-folder').innerHTML = folderList
+            .map((f) => `<option value="${f.path.replace(/"/g, '&quot;')}" ${f.path === savedDest ? 'selected' : ''}>📁 ${f.name}</option>`)
+            .join('');
+          if (savedDest) $('#sel-folder').value = savedDest;
+        }
+      } catch {}
+    }
+
+    async function loadMobileFilters() {
+      const data = await apiMobile('/api/mobile/filters');
+      app.pcFolders = data.folders || [];
+      app.totalAllPcPhotos = data.totalPhotos || 0;
+      $('#gal-folder').innerHTML =
+        `<option value="">📁 Tous les dossiers (${data.totalPhotos})</option>` +
+        app.pcFolders
+          .map((f) => `<option value="${f.path.replace(/"/g, '&quot;')}">${f.name} (${f.count})</option>`)
+          .join('');
+      renderMobileFolderTree();
+
+      $('#gal-person').innerHTML =
+        `<option value="">👤 Toutes les personnes</option>` +
+        (data.people || []).map((p) => `<option value="${p.id}">${p.name} (${p.count})</option>`).join('');
+
+      const strip = $('#people-strip');
+      if (data.people?.length) {
+        strip.innerHTML = data.people
+          .slice(0, 15)
+          .map((p) => {
+            const av = p.avatarFile
+              ? `<img src="${authUrl('/api/mobile/face/' + encodeURIComponent(p.avatarFile))}" alt="${p.name}" />`
+              : `<div class="p-init">${p.name.charAt(0).toUpperCase()}</div>`;
+            return `<button class="p-chip" data-pid="${p.id}">${av}<span>${p.name}</span></button>`;
+          })
+          .join('');
+        strip.querySelectorAll('.p-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cur = $('#gal-person').value;
+            $('#gal-person').value = cur === btn.dataset.pid ? '' : btn.dataset.pid;
+            strip.querySelectorAll('.p-chip').forEach((b) => b.classList.toggle('active', b.dataset.pid === $('#gal-person').value));
+            loadMobilePhotos(false);
+          });
+        });
+      } else {
+        strip.innerHTML = '';
+      }
+    }
+
+    async function loadMobilePhotos(append = false) {
+      if (!app.connected) return;
+      const q = new URLSearchParams({ limit: '60', offset: append ? String(app.photos.length) : '0' });
+      if ($('#gal-folder').value) q.set('folder', $('#gal-folder').value);
+      if ($('#gal-person').value) q.set('personId', $('#gal-person').value);
+      if ($('#gal-search').value.trim()) q.set('search', $('#gal-search').value.trim());
+
+      const data = await apiMobile(`/api/mobile/photos?${q.toString()}`);
+      app.total = data.total;
+      app.hasMore = data.hasMore;
+      app.photos = append ? [...app.photos, ...data.photos] : data.photos;
+
+      $('#gal-count').textContent = `${app.photos.length} / ${app.total} photo(s)`;
+      $('#btn-gal-more').style.display = app.hasMore ? 'block' : 'none';
+      $('#btn-gal-more').textContent = `Charger plus (${app.total - app.photos.length} restantes)`;
+
+      // Show "Download entire folder" bar whenever a PC folder is selected
+      const folderVal = $('#gal-folder').value;
+      const dlBar = $('#gal-dl-bar');
+      if (folderVal && app.total > 0) {
+        const selOpt = $('#gal-folder').selectedOptions[0];
+        $('#gal-dl-title').textContent = `📁 ${selOpt ? selOpt.textContent : 'Dossier PC'}`;
+        if (!folderDlRunning) {
+          $('#gal-dl-log').textContent = `${app.total} photo(s) prêtes à télécharger sur votre téléphone`;
+          $('#gal-dl-track').style.display = 'none';
+        }
+        dlBar.style.display = 'flex';
+      } else {
+        dlBar.style.display = 'none';
+      }
+
+      const grid = $('#m-grid');
+      if (app.photos.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)">Aucune photo trouvée.</div>`;
+        return;
+      }
+      grid.innerHTML = app.photos
+        .map(
+          (p, i) => `
+          <div class="m-tile" data-idx="${i}">
+            <img src="${authUrl('/api/mobile/thumb/' + p.id)}" loading="lazy" alt="${p.fileName}" />
+          </div>
+        `
+        )
+        .join('');
+
+      grid.querySelectorAll('.m-tile').forEach((t) =>
+        t.addEventListener('click', () => openMobileLightbox(Number(t.dataset.idx)))
+      );
+    }
+
+    function openMobileLightbox(idx) {
+      if (idx < 0 || idx >= app.photos.length) return;
+      app.lbIdx = idx;
+      const p = app.photos[idx];
+      $('#m-lightbox').style.display = 'flex';
+      $('#m-lb-counter').textContent = `${idx + 1} / ${app.photos.length}`;
+      $('#m-lb-img').src = authUrl(`/api/mobile/image/${p.id}`);
+      const dl = $('#m-lb-download');
+      dl.href = authUrl(`/api/mobile/image/${p.id}?full=1`);
+      dl.download = p.fileName;
+
+      const dt = p.effectiveDate ? new Date(p.effectiveDate).toLocaleString('fr-FR') : 'Date inconnue';
+      const ppl = p.people?.length ? `<br/>👤 ${p.people.join(', ')}` : '';
+      $('#m-lb-info').innerHTML = `<strong>${p.fileName}</strong><br/>📅 ${dt} • 📷 ${p.cameraLabel || 'Appareil inconnu'} • 📁 ${p.folderName}${ppl}`;
+    }
+
+    $('#m-lb-close').addEventListener('click', () => ($('#m-lightbox').style.display = 'none'));
+    $('#m-lb-prev').addEventListener('click', () => openMobileLightbox(app.lbIdx - 1));
+    $('#m-lb-next').addEventListener('click', () => openMobileLightbox(app.lbIdx + 1));
+
+    // Touch swipe support in mobile lightbox
+    let touchX = 0;
+    $('#m-lb-stage').addEventListener('touchstart', (e) => (touchX = e.touches[0].clientX));
+    $('#m-lb-stage').addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (dx > 50) openMobileLightbox(app.lbIdx - 1);
+      if (dx < -50) openMobileLightbox(app.lbIdx + 1);
+    });
+
+    let searchT;
+    $('#gal-search').addEventListener('input', () => {
+      clearTimeout(searchT);
+      searchT = setTimeout(() => loadMobilePhotos(false), 260);
+    });
+    $('#gal-folder').addEventListener('change', () => loadMobilePhotos(false));
+    $('#gal-person').addEventListener('change', () => loadMobilePhotos(false));
+    $('#sel-folder').addEventListener('change', () => {
+      if ($('#sel-folder').value) {
+        localStorage.setItem('lumina_last_dest_folder', $('#sel-folder').value);
+      }
+    });
+
+    $('#gal-refresh').addEventListener('click', () => loadMobilePhotos(false));
+    $('#btn-gal-more').addEventListener('click', () => loadMobilePhotos(true));
+    $('#btn-connect').addEventListener('click', connectToPc);
+
+    // Download entire PC folder to Android phone
+    let folderDlRunning = false;
+    let folderDlCancel = false;
+
+    $('#btn-dl-stop').addEventListener('click', () => {
+      folderDlCancel = true;
+      $('#gal-dl-log').textContent = 'Arrêt demandé...';
+    });
+
+    $('#btn-dl-folder').addEventListener('click', async () => {
+      const folderVal = $('#gal-folder').value;
+      if (!folderVal || folderDlRunning) return;
+
+      folderDlRunning = true;
+      folderDlCancel = false;
+      $('#btn-dl-folder').disabled = true;
+      $('#btn-dl-stop').style.display = 'inline-block';
+      $('#gal-dl-track').style.display = 'block';
+      $('#gal-dl-fill').style.width = '0%';
+      $('#gal-dl-log').textContent = 'Récupération de la liste des photos du dossier...';
+
+      let wakeLock = null;
+      try {
+        if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
+      } catch {}
+
+      try {
+        // Fetch ALL pages with zero limit (even 868+ or 10 000+ photos!)
+        const list = [];
+        let offset = 0;
+        let hasMore = true;
+        while (hasMore && !folderDlCancel) {
+          const q = new URLSearchParams({ folder: folderVal, limit: '120', offset: String(offset) });
+          if ($('#gal-person').value) q.set('personId', $('#gal-person').value);
+          if ($('#gal-search').value.trim()) q.set('search', $('#gal-search').value.trim());
+          const data = await apiMobile(`/api/mobile/photos?${q.toString()}`);
+          const page = data.photos || [];
+          if (!page.length) break;
+          list.push(...page);
+          offset += page.length;
+          hasMore = Boolean(data.hasMore);
+          $('#gal-dl-log').textContent = `Préparation : ${list.length} / ${data.total || list.length} photo(s)...`;
+        }
+        if (!list.length) {
+          $('#gal-dl-log').textContent = 'Aucune photo dans ce dossier.';
+        } else {
+          let okCount = 0;
+          let errCount = 0;
+          for (let i = 0; i < list.length; i++) {
+            if (folderDlCancel) break;
+            const p = list[i];
+            $('#gal-dl-log').textContent = `Téléchargement ${i + 1} / ${list.length} — ${p.fileName}...`;
+            try {
+              const resp = await fetch(authUrl(`/api/mobile/image/${p.id}?full=1`));
+              if (!resp.ok) throw new Error('HTTP ' + resp.status);
+              const blob = await resp.blob();
+              const objUrl = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = objUrl;
+              a.download = p.fileName || `lumina_${p.id}.jpg`;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
+              okCount += 1;
+            } catch {
+              errCount += 1;
+            }
+            $('#gal-dl-fill').style.width = Math.round(((i + 1) / list.length) * 100) + '%';
+            await new Promise((r) => setTimeout(r, 250));
+          }
+          $('#gal-dl-log').innerHTML = folderDlCancel
+            ? `⏹️ Arrêté : <strong>${okCount}</strong> téléchargée(s) sur ${list.length}.`
+            : `✅ Terminé : <strong>${okCount}</strong> photo(s) enregistrée(s) dans Téléchargements${errCount ? ` (${errCount} erreur(s))` : ''}.`;
+        }
+      } catch (err) {
+        $('#gal-dl-log').textContent = 'Erreur : ' + err.message;
+      } finally {
+        try {
+          if (wakeLock) await wakeLock.release();
+        } catch {}
+        folderDlRunning = false;
+        $('#btn-dl-folder').disabled = false;
+        $('#btn-dl-stop').style.display = 'none';
+      }
+    });
+
+    // QR Code Scanner
+    $('#btn-scan-qr').addEventListener('click', async () => {
+      if (!('BarcodeDetector' in window)) {
+        return alert('Scannez directement le QR Code avec votre appareil photo Android, ou collez l’adresse ci-dessous.');
+      }
+      try {
+        const video = $('#qr-video');
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        video.srcObject = stream;
+        video.style.display = 'block';
+        await video.play();
+        const detector = new BarcodeDetector({ formats: ['qr_code'] });
+        const tick = async () => {
+          if (video.style.display === 'none') return;
+          const codes = await detector.detect(video);
+          if (codes.length > 0) {
+            stream.getTracks().forEach((t) => t.stop());
+            video.style.display = 'none';
+            const raw = codes[0].rawValue;
+            try {
+              const payload = JSON.parse(raw);
+              if (payload.url && payload.token) {
+                $('#inp-url').value = payload.tailscaleUrl || payload.url;
+                $('#inp-token').value = payload.token;
+                if (payload.relayUrl) {
+                  app.cfg.relayUrl = payload.relayUrl;
+                  app.cfg.relayRetentionDays = payload.relayRetentionDays || 14;
+                  localStorage.setItem('lumina_mobile_cfg', JSON.stringify(app.cfg));
+                }
+                connectToPc();
+                return;
+              }
+            } catch {
+              if (raw.startsWith('http')) {
+                const u = new URL(raw);
+                $('#inp-url').value = u.origin;
+                $('#inp-token').value = u.searchParams.get('token') || '';
+                connectToPc();
+                return;
+              }
+            }
+          }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      } catch (err) {
+        alert('Caméra indisponible : ' + err.message);
+      }
+    });
+
+    // Photo & Full Folder Backup Upload with permanent "topage" (anti-recopy even if moved on PC!)
+    function makeClientKey(f) {
+      return `${f.name}|${f.size}|${f.lastModified}`;
+    }
+
+    function getLocalBackedUpMap() {
+      try {
+        return JSON.parse(localStorage.getItem('lumina_backed_up_keys') || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function markLocalBackedUp(key) {
+      const m = getLocalBackedUpMap();
+      m[key] = Date.now();
+      localStorage.setItem('lumina_backed_up_keys', JSON.stringify(m));
+    }
+
+    async function uploadFileList(rawFiles) {
+      const imageExts = /\.(jpe?g|png|webp|heic|heif|gif|bmp|tif|tiff|avif)$/i;
+      const files = rawFiles.filter((f) => f.type.startsWith('image/') || imageExts.test(f.name));
+      if (!files.length) return alert('Aucune image trouvée dans cette sélection.');
+
+      const targetFolder = $('#sel-folder').value;
+      if (targetFolder) localStorage.setItem('lumina_last_dest_folder', targetFolder);
+      const newSubFolder = $('#inp-subfolder').value.trim();
+      const autoAiScan = $('#chk-ai').checked;
+
+      $('#up-track').style.display = 'block';
+      $('#up-fill').style.width = '0%';
+      $('#btn-pick-photos').disabled = true;
+      $('#btn-pick-folder').disabled = true;
+      $('#up-log').textContent = `Vérification des photos déjà sauvegardées (${files.length} fichiers)...`;
+
+      // Pre-check against BOTH local phone memory AND PC permanent registry (even if moved on PC!)
+      const localMap = getLocalBackedUpMap();
+      const allKeys = files.map(makeClientKey);
+      let serverAlready = new Set();
+      try {
+        const chk = await fetch(`${app.cfg.url}/api/mobile/check-backed-up`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Lumina-Token': app.cfg.token },
+          body: JSON.stringify({ keys: allKeys }),
+        });
+        const chkData = await chk.json();
+        serverAlready = new Set(chkData.already || []);
+      } catch {}
+
+      let sent = 0, skipped = 0, errors = 0, doneCount = 0;
+      let wakeLock = null;
+      try {
+        if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
+      } catch {}
+
+      // Parallel upload pool (4 concurrent uploads = ~8x faster!)
+      const toUpload = [];
+      for (let i = 0; i < files.length; i++) {
+        const key = allKeys[i];
+        if (localMap[key] || serverAlready.has(key)) {
+          markLocalBackedUp(key);
+          skipped += 1;
+          doneCount += 1;
+        } else {
+          toUpload.push({ file: files[i], key });
+        }
+      }
+      $('#up-fill').style.width = Math.round((doneCount / files.length) * 100) + '%';
+
+      let cursor = 0;
+      async function uploadWorker() {
+        while (cursor < toUpload.length) {
+          const item = toUpload[cursor++];
+          const f = item.file;
+          $('#up-log').textContent = `Envoi rapide (4×) : ${doneCount + 1}/${files.length} — ${f.name}...`;
+          const fd = new FormData();
+          fd.append('photo', f, f.name);
+          fd.append('clientKey', item.key);
+          fd.append('targetFolder', targetFolder);
+          fd.append('newSubFolder', newSubFolder);
+          fd.append('autoAiScan', String(autoAiScan));
+          fd.append('deviceName', 'Android');
+
+          try {
+            const res = await fetch(`${app.cfg.url}/api/mobile/upload`, {
+              method: 'POST',
+              headers: { 'X-Lumina-Token': app.cfg.token },
+              body: fd,
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error);
+            markLocalBackedUp(item.key);
+            if (data.skipped) skipped += 1;
+            else sent += 1;
+          } catch {
+            errors += 1;
+          }
+          doneCount += 1;
+          $('#up-fill').style.width = Math.round((doneCount / files.length) * 100) + '%';
+        }
+      }
+
+      const workers = Array.from({ length: Math.min(4, toUpload.length) }, () => uploadWorker());
+      await Promise.all(workers);
+
+      try {
+        if (wakeLock) await wakeLock.release();
+      } catch {}
+
+      $('#btn-pick-photos').disabled = false;
+      $('#btn-pick-folder').disabled = false;
+      $('#up-log').innerHTML = `✅ Terminé : <strong>${sent}</strong> nouvelle(s) sauvegardée(s), <strong>${skipped}</strong> déjà topée(s) ignorée(s)${errors ? `, <span style="color:var(--err)">${errors} erreur(s)</span>` : ''}.${autoAiScan && sent > 0 ? '<br/>👤 Analyse des visages lancée sur votre PC !' : ''}`;
+      if (sent > 0) loadMobilePhotos(false);
+    }
+
+    let pendingUploadItems = [];
+    let uploadFilter = 'all'; // 'all' | 'pending' | 'done'
+
+    function getFilteredUploadItems() {
+      if (uploadFilter === 'pending') return pendingUploadItems.filter((x) => !x.alreadyTransferred);
+      if (uploadFilter === 'done') return pendingUploadItems.filter((x) => x.alreadyTransferred);
+      return pendingUploadItems;
+    }
+
+    function renderUploadQueue() {
+      const box = $('#up-queue-box');
+      if (!pendingUploadItems.length) {
+        box.style.display = 'none';
+        return;
+      }
+      box.style.display = 'block';
+
+      const doneTotal = pendingUploadItems.filter((x) => x.alreadyTransferred).length;
+      const pendTotal = pendingUploadItems.length - doneTotal;
+      $('#uf-all').textContent = pendingUploadItems.length;
+      $('#uf-pending').textContent = pendTotal;
+      $('#uf-done').textContent = doneTotal;
+      $$('#up-filter-pills .fpill').forEach((b) =>
+        b.classList.toggle('active', b.dataset.ufilter === uploadFilter)
+      );
+
+      const visible = getFilteredUploadItems();
+      const totalChecked = pendingUploadItems.filter((x) => x.checked).length;
+      const visChecked = visible.filter((x) => x.checked).length;
+      const allVisChecked = visible.length > 0 && visChecked === visible.length;
+
+      $('#up-queue-count').textContent = `${totalChecked} sélectionnée(s) (${visible.length} affichée(s))`;
+      $('#btn-up-toggle-all').textContent = allVisChecked ? '☐ Tout désélectionner' : '☑️ Tout sélectionner';
+      $('#btn-start-upload').disabled = totalChecked === 0;
+
+      if (visible.length === 0) {
+        $('#up-queue-list').innerHTML = `<div style="font-size:12px;color:var(--muted);text-align:center;padding:12px">Aucune photo dans ce filtre.</div>`;
+        return;
+      }
+
+      $('#up-queue-list').innerHTML =
+        visible
+          .slice(0, 150)
+          .map((item) => {
+            const idx = pendingUploadItems.indexOf(item);
+            const badge = item.alreadyTransferred
+              ? `<span style="font-size:10.5px;padding:2px 6px;border-radius:99px;background:rgba(70,200,137,0.16);color:var(--ok);white-space:nowrap">✓ Transférée</span>`
+              : `<span style="font-size:10.5px;padding:2px 6px;border-radius:99px;background:rgba(245,195,127,0.16);color:var(--accent2);white-space:nowrap">Nouvelle</span>`;
+            return `
+              <label style="display:flex;align-items:center;gap:8px;margin:0;padding:6px 8px;background:#0e1017;border-radius:8px;font-size:12.5px;color:var(--text)">
+                <input type="checkbox" data-qidx="${idx}" ${item.checked ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--accent)" />
+                <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${item.file.name}</span>
+                ${badge}
+              </label>
+            `;
+          })
+          .join('') +
+        (visible.length > 150
+          ? `<div style="font-size:11.5px;color:var(--muted);text-align:center">... et ${visible.length - 150} autres</div>`
+          : '');
+
+      $('#up-queue-list').querySelectorAll('[data-qidx]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          pendingUploadItems[Number(cb.dataset.qidx)].checked = cb.checked;
+          renderUploadQueue();
+        });
+      });
+    }
+
+    async function stageFilesForUpload(rawFiles) {
+      const imageExts = /\.(jpe?g|png|webp|heic|heif|gif|bmp|tif|tiff|avif)$/i;
+      const files = rawFiles.filter((f) => f.type.startsWith('image/') || imageExts.test(f.name));
+      if (!files.length) return alert('Aucune image trouvée dans cette sélection.');
+
+      const localMap = getLocalBackedUpMap();
+      const allKeys = files.map(makeClientKey);
+      let serverAlready = new Set();
+      if (app.connected) {
+        try {
+          const chk = await fetch(`${app.cfg.url}/api/mobile/check-backed-up`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Lumina-Token': app.cfg.token },
+            body: JSON.stringify({ keys: allKeys }),
+          });
+          const chkData = await chk.json();
+          serverAlready = new Set(chkData.already || []);
+        } catch {}
+      }
+
+      pendingUploadItems = files.map((file, i) => {
+        const key = allKeys[i];
+        const already = Boolean(localMap[key] || serverAlready.has(key));
+        if (already) markLocalBackedUp(key);
+        return { file, key, alreadyTransferred: already, checked: !already };
+      });
+      uploadFilter = 'all';
+      renderUploadQueue();
+    }
+
+    $$('#up-filter-pills .fpill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        uploadFilter = btn.dataset.ufilter;
+        renderUploadQueue();
+      });
+    });
+
+    $('#btn-up-toggle-all').addEventListener('click', () => {
+      const visible = getFilteredUploadItems();
+      const allVisChecked = visible.length > 0 && visible.every((x) => x.checked);
+      visible.forEach((x) => (x.checked = !allVisChecked));
+      renderUploadQueue();
+    });
+
+    $('#btn-start-upload').addEventListener('click', async () => {
+      const chosen = pendingUploadItems.filter((x) => x.checked).map((x) => x.file);
+      if (!chosen.length) return;
+      pendingUploadItems = [];
+      renderUploadQueue();
+      await uploadFileList(chosen);
+    });
+
+    $('#btn-pick-photos').addEventListener('click', () => $('#file-picker').click());
+    $('#btn-pick-folder').addEventListener('click', () => $('#folder-picker').click());
+    $('#file-picker').addEventListener('change', (e) => {
+      const list = Array.from(e.target.files || []);
+      e.target.value = '';
+      if (list.length) stageFilesForUpload(list);
+    });
+    $('#folder-picker').addEventListener('change', (e) => {
+      const list = Array.from(e.target.files || []);
+      e.target.value = '';
+      if (list.length) stageFilesForUpload(list);
+    });
+
+    const MOBILE_VERSION = '2.1.0';
+    const DEFAULT_SITE_URL = 'https://loul43210.github.io/lumina-photos';
+
+    // Collapsible PC folder tree on Android (with Expand/Collapse All + chevron only on folders with subfolders)
+    let mobCollapsed = new Set();
+    try {
+      mobCollapsed = new Set(JSON.parse(localStorage.getItem('albeor_mob_collapsed') || '[]'));
+    } catch {}
+
+    function renderMobileFolderTree() {
+      const listEl = $('#m-folder-tree-list');
+      if (!listEl) return;
+      const folders = (app.pcFolders || []).slice().sort((a, b) => a.path.toLowerCase().localeCompare(b.path.toLowerCase()));
+      const lowerPaths = folders.map((x) => x.path.toLowerCase());
+
+      // Compute depth & hasChildren from real Windows paths
+      const meta = folders.map((f, i) => {
+        const pLow = lowerPaths[i];
+        let depth = 0;
+        for (let k = 0; k < i; k++) {
+          if (pLow.startsWith(lowerPaths[k] + '\\') || pLow.startsWith(lowerPaths[k] + '/')) depth += 1;
+        }
+        let hasChild = false;
+        for (let j = i + 1; j < folders.length; j++) {
+          if (lowerPaths[j].startsWith(pLow + '\\') || lowerPaths[j].startsWith(pLow + '/')) {
+            hasChild = true;
+            break;
+          }
+        }
+        return { ...f, pLow, depth, hasChild };
+      });
+
+      const parents = meta.filter((m) => m.hasChild);
+      const allCol = parents.length > 0 && parents.every((m) => mobCollapsed.has(m.pLow));
+      $('#btn-m-tree-toggle-all').textContent = allCol ? '⊞ Tout déplier' : '⊟ Tout replier';
+
+      const curVal = $('#gal-folder').value;
+      const curObj = meta.find((m) => m.path === curVal);
+      $('#btn-gal-folder-tree').textContent = curObj
+        ? `📁 ${curObj.name} (${curObj.count}) ▾`
+        : `📁 Tous les dossiers (${app.totalAllPcPhotos || 0}) ▾`;
+
+      const isHidden = (pLow) => {
+        for (const c of mobCollapsed) {
+          if (pLow !== c && (pLow.startsWith(c + '\\') || pLow.startsWith(c + '/'))) return true;
+        }
+        return false;
+      };
+
+      const rowsHtml = [
+        `<div class="m-tree-row ${!curVal ? 'active' : ''}" data-mfolder="">
+          <span class="m-tree-spacer"></span>
+          <span>🗂️</span>
+          <span style="flex:1">Tous les dossiers</span>
+          <span style="font-size:11.5px;color:var(--muted)">${app.totalAllPcPhotos || 0}</span>
+        </div>`,
+        ...meta
+          .filter((m) => !isHidden(m.pLow))
+          .map((m) => {
+            const isCol = mobCollapsed.has(m.pLow);
+            const chev = m.hasChild
+              ? `<span class="m-tree-chev" data-mchev="${m.path.replace(/"/g, '&quot;')}">${isCol ? '▸' : '▾'}</span>`
+              : `<span class="m-tree-spacer"></span>`;
+            return `<div class="m-tree-row ${curVal === m.path ? 'active' : ''}" style="padding-left:${8 + m.depth * 14}px" data-mfolder="${m.path.replace(/"/g, '&quot;')}">
+              ${chev}
+              <span>📁</span>
+              <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.name}</span>
+              <span style="font-size:11.5px;color:var(--muted)">${m.count}</span>
+            </div>`;
+          }),
+      ].join('');
+
+      listEl.innerHTML = rowsHtml;
+
+      listEl.querySelectorAll('[data-mchev]').forEach((c) => {
+        c.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const pLow = c.dataset.mchev.toLowerCase();
+          if (mobCollapsed.has(pLow)) mobCollapsed.delete(pLow);
+          else mobCollapsed.add(pLow);
+          localStorage.setItem('albeor_mob_collapsed', JSON.stringify(Array.from(mobCollapsed)));
+          renderMobileFolderTree();
+        });
+      });
+
+      listEl.querySelectorAll('[data-mfolder]').forEach((row) => {
+        row.addEventListener('click', () => {
+          $('#gal-folder').value = row.dataset.mfolder;
+          $('#m-folder-tree-panel').style.display = 'none';
+          renderMobileFolderTree();
+          loadMobilePhotos(false);
+        });
+      });
+    }
+
+    $('#btn-gal-folder-tree')?.addEventListener('click', () => {
+      const p = $('#m-folder-tree-panel');
+      p.style.display = p.style.display === 'block' ? 'none' : 'block';
+    });
+
+    $('#btn-m-tree-toggle-all')?.addEventListener('click', () => {
+      const folders = (app.pcFolders || []).slice().sort((a, b) => a.path.toLowerCase().localeCompare(b.path.toLowerCase()));
+      const lowerPaths = folders.map((x) => x.path.toLowerCase());
+      const parents = [];
+      for (let i = 0; i < folders.length; i++) {
+        for (let j = i + 1; j < folders.length; j++) {
+          if (lowerPaths[j].startsWith(lowerPaths[i] + '\\') || lowerPaths[j].startsWith(lowerPaths[i] + '/')) {
+            parents.push(lowerPaths[i]);
+            break;
+          }
+        }
+      }
+      const allCol = parents.length > 0 && parents.every((p) => mobCollapsed.has(p));
+      mobCollapsed = allCol ? new Set() : new Set(parents);
+      localStorage.setItem('albeor_mob_collapsed', JSON.stringify(Array.from(mobCollapsed)));
+      renderMobileFolderTree();
+    });
+
+    // =========================================================================
+    // NATIVE ANDROID PHONE PHOTO GALLERY (FILTERS: ALL / PENDING / DONE + SELECT ALL)
+    // =========================================================================
+    const phoneGal = {
+      loaded: false,
+      allPhotos: [], // [{ id, name, size, lastModified, bucket, key, already }]
+      albums: [],
+      selectedIds: new Set(),
+      filter: 'all', // 'all' | 'pending' | 'done'
+      bucket: '',
+      visibleLimit: 60,
+      thumbCache: new Map(),
+      thumbObserver: null,
+      uploading: false,
+    };
+
+    function getNativeMedia() {
+      return window.Capacitor?.Plugins?.LocalMedia || null;
+    }
+
+    async function initNativePhoneGallery(forceReload = false) {
+      const lm = getNativeMedia();
+      if (!lm) return;
+      $('#native-phone-gallery').style.display = 'block';
+      $('#fallback-pickers').style.display = 'none';
+
+      try {
+        const perm = await lm.requestMediaPermission();
+        if (!perm?.granted) {
+          $('#native-perm-box').style.display = 'block';
+          $('#native-grid-panel').style.display = 'none';
+          $('#fallback-pickers').style.display = 'block';
+          return;
+        }
+        $('#native-perm-box').style.display = 'none';
+        $('#native-grid-panel').style.display = 'block';
+        await loadNativePhonePhotos(forceReload);
+      } catch (err) {
+        $('#up-log').textContent = 'Erreur accès photos : ' + err.message;
+        $('#fallback-pickers').style.display = 'block';
+      }
+    }
+
+    async function loadNativePhonePhotos() {
+      const lm = getNativeMedia();
+      if (!lm) return;
+      $('#up-log').textContent = 'Chargement des photos du téléphone...';
+      const res = await lm.listPhonePhotos({ bucket: '' });
+      if (!res?.granted) {
+        $('#native-perm-box').style.display = 'block';
+        $('#native-grid-panel').style.display = 'none';
+        return;
+      }
+
+      const raw = res.photos || [];
+      phoneGal.albums = res.albums || [];
+      const localMap = getLocalBackedUpMap();
+
+      // Check PC permanent topage in batches of 500 keys
+      const serverAlready = new Set();
+      if (app.connected && raw.length > 0) {
+        for (let i = 0; i < raw.length; i += 500) {
+          const chunkKeys = raw.slice(i, i + 500).map((p) => p.key);
+          try {
+            const chk = await fetch(`${app.cfg.url}/api/mobile/check-backed-up`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'X-Lumina-Token': app.cfg.token },
+              body: JSON.stringify({ keys: chunkKeys }),
+            });
+            const chkData = await chk.json();
+            (chkData.already || []).forEach((k) => serverAlready.add(k));
+          } catch {}
+        }
+      }
+
+      phoneGal.allPhotos = raw.map((p) => {
+        const already = Boolean(localMap[p.key] || serverAlready.has(p.key));
+        if (already) markLocalBackedUp(p.key);
+        return { ...p, already };
+      });
+      phoneGal.loaded = true;
+      phoneGal.visibleLimit = 60;
+
+      // Populate album dropdown
+      const curBucket = phoneGal.bucket;
+      $('#phone-album-select').innerHTML =
+        `<option value="">📁 Tous les albums (${phoneGal.allPhotos.length})</option>` +
+        phoneGal.albums
+          .map((a) => `<option value="${a.name.replace(/"/g, '&quot;')}" ${a.name === curBucket ? 'selected' : ''}>📁 ${a.name} (${a.count})</option>`)
+          .join('');
+
+      $('#up-log').textContent = `${phoneGal.allPhotos.length} photo(s) trouvée(s) sur votre téléphone.`;
+      renderPhoneGallery();
+    }
+
+    function getPhoneAlbumPhotos() {
+      if (!phoneGal.bucket) return phoneGal.allPhotos;
+      return phoneGal.allPhotos.filter((p) => p.bucket === phoneGal.bucket);
+    }
+
+    function getPhoneFilteredPhotos() {
+      const base = getPhoneAlbumPhotos();
+      if (phoneGal.filter === 'pending') return base.filter((p) => !p.already);
+      if (phoneGal.filter === 'done') return base.filter((p) => p.already);
+      return base;
+    }
+
+    function updatePhoneSelectionUI() {
+      const filtered = getPhoneFilteredPhotos();
+      const selInFilter = filtered.filter((p) => phoneGal.selectedIds.has(p.id)).length;
+      const allSelected = filtered.length > 0 && selInFilter === filtered.length;
+      const totalSel = phoneGal.selectedIds.size;
+
+      $('#phone-sel-count').textContent = `${totalSel} sélectionnée(s)`;
+      $('#btn-phone-toggle-all').textContent = allSelected ? '☐ Tout désélectionner' : '☑️ Tout sélectionner';
+      const upBtn = $('#btn-phone-upload');
+      upBtn.textContent = `🚀 Transférer la sélection (${totalSel})`;
+      upBtn.disabled = totalSel === 0 || phoneGal.uploading;
+    }
+
+    function renderPhoneGallery() {
+      const base = getPhoneAlbumPhotos();
+      const doneCnt = base.filter((p) => p.already).length;
+      const pendCnt = base.length - doneCnt;
+      $('#pf-all').textContent = base.length;
+      $('#pf-pending').textContent = pendCnt;
+      $('#pf-done').textContent = doneCnt;
+      $$('#phone-filter-pills .fpill').forEach((b) =>
+        b.classList.toggle('active', b.dataset.pfilter === phoneGal.filter)
+      );
+
+      const filtered = getPhoneFilteredPhotos();
+      const slice = filtered.slice(0, phoneGal.visibleLimit);
+      const grid = $('#phone-grid');
+
+      if (slice.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);font-size:13px">Aucune photo dans ce filtre.</div>`;
+        $('#btn-phone-more').style.display = 'none';
+        updatePhoneSelectionUI();
+        return;
+      }
+
+      grid.innerHTML = slice
+        .map((p) => {
+          const isSel = phoneGal.selectedIds.has(p.id);
+          const cached = phoneGal.thumbCache.get(p.id);
+          const imgTag = cached
+            ? `<img src="${cached}" alt="${p.name}" />`
+            : `<img data-pid="${p.id}" alt="${p.name}" style="opacity:0.25" />`;
+          const doneTag = p.already ? `<span class="p-done-badge">✓</span>` : '';
+          return `
+            <div class="m-tile ${isSel ? 'p-selected' : ''}" data-pid="${p.id}">
+              ${imgTag}
+              <div class="p-chk">${isSel ? '✓' : ''}</div>
+              ${doneTag}
+            </div>
+          `;
+        })
+        .join('');
+
+      grid.querySelectorAll('.m-tile').forEach((tile) => {
+        tile.addEventListener('click', () => {
+          const pid = tile.dataset.pid;
+          if (phoneGal.selectedIds.has(pid)) phoneGal.selectedIds.delete(pid);
+          else phoneGal.selectedIds.add(pid);
+          const isSel = phoneGal.selectedIds.has(pid);
+          tile.classList.toggle('p-selected', isSel);
+          tile.querySelector('.p-chk').textContent = isSel ? '✓' : '';
+          updatePhoneSelectionUI();
+        });
+      });
+
+      // Lazy load thumbnails via IntersectionObserver
+      if (phoneGal.thumbObserver) phoneGal.thumbObserver.disconnect();
+      const lm = getNativeMedia();
+      phoneGal.thumbObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const img = entry.target;
+            phoneGal.thumbObserver.unobserve(img);
+            const pid = img.dataset.pid;
+            if (!pid || !lm) return;
+            if (phoneGal.thumbCache.has(pid)) {
+              img.src = phoneGal.thumbCache.get(pid);
+              img.style.opacity = '1';
+              return;
+            }
+            lm.getThumbnail({ id: pid })
+              .then((r) => {
+                if (r?.dataUrl) {
+                  phoneGal.thumbCache.set(pid, r.dataUrl);
+                  img.src = r.dataUrl;
+                  img.style.opacity = '1';
+                }
+              })
+              .catch(() => {});
+          });
+        },
+        { rootMargin: '200px' }
+      );
+      grid.querySelectorAll('img[data-pid]').forEach((img) => phoneGal.thumbObserver.observe(img));
+
+      const moreBtn = $('#btn-phone-more');
+      if (filtered.length > slice.length) {
+        moreBtn.style.display = 'block';
+        moreBtn.textContent = `Afficher plus (${filtered.length - slice.length} restantes)`;
+      } else {
+        moreBtn.style.display = 'none';
+      }
+      updatePhoneSelectionUI();
+    }
+
+    $('#btn-native-grant')?.addEventListener('click', () => initNativePhoneGallery(true));
+    $('#btn-phone-reload')?.addEventListener('click', () => loadNativePhonePhotos());
+    $('#phone-album-select')?.addEventListener('change', (e) => {
+      phoneGal.bucket = e.target.value;
+      phoneGal.visibleLimit = 60;
+      renderPhoneGallery();
+    });
+    $$('#phone-filter-pills .fpill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        phoneGal.filter = btn.dataset.pfilter;
+        phoneGal.visibleLimit = 60;
+        renderPhoneGallery();
+      });
+    });
+    $('#btn-phone-toggle-all')?.addEventListener('click', () => {
+      const filtered = getPhoneFilteredPhotos();
+      const allSel = filtered.length > 0 && filtered.every((p) => phoneGal.selectedIds.has(p.id));
+      filtered.forEach((p) => {
+        if (allSel) phoneGal.selectedIds.delete(p.id);
+        else phoneGal.selectedIds.add(p.id);
+      });
+      renderPhoneGallery();
+    });
+    $('#btn-phone-more')?.addEventListener('click', () => {
+      phoneGal.visibleLimit += 60;
+      renderPhoneGallery();
+    });
+
+    $('#btn-phone-upload')?.addEventListener('click', async () => {
+      const lm = getNativeMedia();
+      if (!lm || phoneGal.uploading) return;
+      const chosen = phoneGal.allPhotos.filter((p) => phoneGal.selectedIds.has(p.id));
+      if (!chosen.length) return;
+
+      const targetFolder = $('#sel-folder').value;
+      if (targetFolder) localStorage.setItem('lumina_last_dest_folder', targetFolder);
+      const newSubFolder = $('#inp-subfolder').value.trim();
+      const autoAiScan = $('#chk-ai').checked;
+
+      // Check quickly if PC is reachable right now; if not, fall back to Google Drive buffer!
+      let useRelay = false;
+      try {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 3000);
+        const pingRes = await fetch(`${app.cfg.url}/api/mobile/ping`, {
+          headers: { 'X-Lumina-Token': app.cfg.token },
+          signal: ctrl.signal,
+        });
+        clearTimeout(tid);
+        if (!pingRes.ok) throw new Error('offline');
+        app.connected = true;
+      } catch {
+        app.connected = false;
+        if (app.cfg.relayUrl) {
+          useRelay = true;
+          setPill('☁️ Tampon Drive', 'ok');
+        } else {
+          return alert(
+            'Votre PC Albéor est hors ligne et aucun dossier tampon Google Drive n’est configuré.\n\nConfigurez-le dans Albéor PC → Sync Mobile (étape 4) pour transférer même PC éteint !'
+          );
+        }
+      }
+
+      phoneGal.uploading = true;
+      updatePhoneSelectionUI();
+      $('#up-track').style.display = 'block';
+      $('#up-fill').style.width = '0%';
+      const days = app.cfg.relayRetentionDays || 14;
+      $('#up-log').textContent = useRelay
+        ? `☁️ PC éteint → envoi vers le tampon Google Drive (${chosen.length} photo(s))...`
+        : `Envoi rapide (4×) de ${chosen.length} photo(s)...`;
+
+      let wakeLock = null;
+      try {
+        if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
+      } catch {}
+
+      let sent = 0, skipped = 0, errors = 0, done = 0;
+      let cursor = 0;
+      const uploadUrl = `${app.cfg.url}/api/mobile/upload`;
+      const concurrency = useRelay ? 2 : 4;
+
+      async function worker() {
+        while (cursor < chosen.length) {
+          const item = chosen[cursor++];
+          $('#up-log').textContent = useRelay
+            ? `☁️ Tampon Google Drive : ${done + 1}/${chosen.length} — ${item.name}...`
+            : `Envoi rapide (4×) : ${done + 1}/${chosen.length} — ${item.name}...`;
+          try {
+            const res = useRelay
+              ? await lm.uploadPhonePhotoToRelay({
+                  id: item.id,
+                  name: item.name,
+                  clientKey: item.key,
+                  relayUrl: app.cfg.relayUrl,
+                  token: app.cfg.token,
+                  targetFolder,
+                  newSubFolder,
+                  autoAiScan,
+                })
+              : await lm.uploadPhonePhoto({
+                  id: item.id,
+                  name: item.name,
+                  clientKey: item.key,
+                  uploadUrl,
+                  token: app.cfg.token,
+                  targetFolder,
+                  newSubFolder,
+                  autoAiScan: String(autoAiScan),
+                });
+            markLocalBackedUp(item.key);
+            item.already = true;
+            phoneGal.selectedIds.delete(item.id);
+            if (res?.skipped) skipped += 1;
+            else sent += 1;
+          } catch {
+            errors += 1;
+          }
+          done += 1;
+          $('#up-fill').style.width = Math.round((done / chosen.length) * 100) + '%';
+        }
+      }
+
+      await Promise.all(Array.from({ length: Math.min(concurrency, chosen.length) }, () => worker()));
+      try {
+        if (wakeLock) await wakeLock.release();
+      } catch {}
+
+      phoneGal.uploading = false;
+      renderPhoneGallery();
+      if (useRelay) {
+        $('#up-log').innerHTML = `☁️ <strong>${sent}</strong> photo(s) déposée(s) dans votre tampon Google Drive (conservées ${days} jours max, importées automatiquement dès le prochain lancement de Albéor PC)${errors ? ` — <span style="color:var(--err)">${errors} erreur(s)</span>` : ''}.`;
+      } else {
+        $('#up-log').innerHTML = `✅ Terminé : <strong>${sent}</strong> nouvelle(s) sauvegardée(s), <strong>${skipped}</strong> déjà topée(s) ignorée(s)${errors ? `, <span style="color:var(--err)">${errors} erreur(s)</span>` : ''}.${autoAiScan && sent > 0 ? '<br/>👤 Analyse des visages lancée sur votre PC !' : ''}`;
+        if (sent > 0) loadMobilePhotos(false);
+      }
+    });
+
+    function compareVer(a, b) {
+      const pa = String(a || '0').split('.').map(Number);
+      const pb = String(b || '0').split('.').map(Number);
+      for (let i = 0; i < 3; i++) {
+        if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+      }
+      return 0;
+    }
+
+    async function checkMobileApkUpdate(silent = true) {
+      const siteUrl = ($('#inp-site-url').value || app.cfg.siteUrl || DEFAULT_SITE_URL).trim().replace(/\/+$/, '');
+      if (siteUrl) {
+        app.cfg.siteUrl = siteUrl;
+        localStorage.setItem('lumina_mobile_cfg', JSON.stringify(app.cfg));
+        const linkEl = $('#btn-mobile-site-link');
+        linkEl.href = siteUrl;
+        linkEl.style.display = 'inline-block';
+      }
+      if (!siteUrl) {
+        if (!silent) $('#apk-ver-log').textContent = `v${MOBILE_VERSION} — Renseignez l’adresse de votre site Albéor ci-dessus pour activer l’auto-MAJ.`;
+        return;
+      }
+      try {
+        const res = await fetch(`${siteUrl}/latest.json?t=${Date.now()}`);
+        const manifest = await res.json();
+        const remoteVer = manifest?.android?.version;
+        const dlUrl = manifest?.android?.downloadUrl;
+        if (remoteVer && dlUrl && compareVer(remoteVer, MOBILE_VERSION) > 0) {
+          $('#m-update-text').textContent = `✨ Albéor Mobile v${remoteVer} disponible !`;
+          $('#m-update-link').href = dlUrl;
+          $('#m-update-banner').style.display = 'flex';
+          $('#apk-ver-log').innerHTML = `✨ Nouvelle version <strong>v${remoteVer}</strong> prête ! Appuyez sur <em>Mettre à jour</em> en haut.`;
+        } else if (!silent) {
+          $('#apk-ver-log').textContent = `✅ Albéor Mobile v${MOBILE_VERSION} est à jour !`;
+        }
+      } catch {
+        if (!silent) $('#apk-ver-log').textContent = 'Impossible de joindre le site de mises à jour.';
+      }
+    }
+
+    $('#inp-site-url').value = app.cfg.siteUrl || DEFAULT_SITE_URL;
+    $('#btn-check-apk-update').addEventListener('click', () => checkMobileApkUpdate(false));
+
+    if (app.cfg.url && app.cfg.token) connectToPc();
+    
+    if (!window.navigator.standalone && /iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      const h = document.getElementById('ios-install-hint');
+      if (h) h.style.display = 'block';
+    }
+    const iosRelayInp = document.getElementById('inp-ios-relay');
+    if (iosRelayInp && app.cfg.relayUrl) iosRelayInp.value = app.cfg.relayUrl;
+    document.getElementById('btn-save-ios-relay')?.addEventListener('click', () => {
+      const u = (iosRelayInp?.value || '').trim();
+      app.cfg.relayUrl = u;
+      localStorage.setItem('lumina_mobile_cfg', JSON.stringify(app.cfg));
+      document.getElementById('ios-relay-log').textContent = u ? '✓ Tampon Google Drive enregistré !' : 'URL effacée.';
+    });
+    // Support browser-side Google Drive relay upload on iOS Safari when PC is offline/HTTP
+    const origUploadFileList = uploadFileList;
+    uploadFileList = async function(rawFiles) {
+      if (!app.connected && app.cfg.relayUrl) {
+        const imageExts = /\.(jpe?g|png|webp|heic|heif|gif|bmp|tif|tiff|avif)$/i;
+        const files = rawFiles.filter((f) => f.type.startsWith('image/') || imageExts.test(f.name));
+        if (!files.length) return alert('Aucune image sélectionnée.');
+        const targetFolder = $('#sel-folder').value || localStorage.getItem('lumina_last_dest_folder') || '';
+        const newSubFolder = $('#inp-subfolder').value.trim();
+        const autoAiScan = $('#chk-ai').checked;
+        $('#up-track').style.display = 'block';
+        $('#up-fill').style.width = '0%';
+        let sent = 0, errors = 0;
+        for (let i = 0; i < files.length; i++) {
+          const f = files[i];
+          $('#up-log').textContent = `☁️ Envoi tampon Google Drive : ${i + 1}/${files.length} — ${f.name}...`;
+          try {
+            const buf = await f.arrayBuffer();
+            const bytes = new Uint8Array(buf);
+            let bin = '';
+            for (let k = 0; k < bytes.length; k += 8192) {
+              bin += String.fromCharCode(...bytes.subarray(k, k + 8192));
+            }
+            const res = await fetch(app.cfg.relayUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'upload',
+                token: app.cfg.token || '',
+                fileName: f.name,
+                mimeType: f.type || 'image/jpeg',
+                dataBase64: btoa(bin),
+                clientKey: makeClientKey(f),
+                targetFolder,
+                newSubFolder,
+                autoAiScan,
+                deviceName: 'iPhone/iPad',
+              }),
+            });
+            const d = await res.json();
+            if (!d.ok) throw new Error(d.error || 'Erreur relais');
+            markLocalBackedUp(makeClientKey(f));
+            sent += 1;
+          } catch {
+            errors += 1;
+          }
+          $('#up-fill').style.width = Math.round(((i + 1) / files.length) * 100) + '%';
+        }
+        $('#up-log').innerHTML = `☁️ Terminé : <strong>${sent}</strong> photo(s) déposée(s) dans votre tampon Google Drive (importées automatiquement au prochain lancement d’Albéor PC)${errors ? `, <span style="color:var(--err)">${errors} erreur(s)</span>` : ''}.`;
+        return;
+      }
+      return origUploadFileList(rawFiles);
+    };
+
+    checkMobileApkUpdate(true);
+  </script>
+</body>
+</html>
