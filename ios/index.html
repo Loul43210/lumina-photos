@@ -197,11 +197,31 @@
         <div class="sub" id="pc-sub">Photothèque personnelle</div>
       </div>
     </div>
-    <span class="status-pill" id="conn-pill">Non connecté</span>
+    <div style="display:flex;align-items:center;gap:6px">
+      <button id="btn-m-help" style="background:rgba(255,255,255,0.08);border:1px solid var(--border);color:var(--accent2);border-radius:99px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer">❓ Aide</button>
+      <span class="status-pill" id="conn-pill">Non connecté</span>
+    </div>
   </header>
   <div id="ios-install-hint" style="display:none;background:rgba(229,169,92,0.14);border:1px solid rgba(229,169,92,0.4);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:12.5px;color:#fff3dc;line-height:1.45">
     <strong>🍎 Installer Albéor sur votre iPhone / iPad (100 % Gratuit) :</strong><br/>
     Dans <strong>Safari</strong>, appuyez sur <strong>Partager (⬆️)</strong> en bas puis sur <strong>« Sur l'écran d'accueil »</strong>. L'icône dorée Albéor s'installera en plein écran sans jamais expirer !
+  </div>
+
+  <!-- MOBILE SEARCHABLE HELP MODAL -->
+  <div id="m-help-modal" style="display:none;position:fixed;inset:0;background:rgba(5,6,9,0.95);z-index:260;padding:16px 14px;overflow-y:auto">
+    <div style="max-width:560px;margin:0 auto">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <h2 style="font-size:18px;color:var(--accent2)">❓ Aide Albéor Mobile</h2>
+        <button id="btn-m-help-close" class="btn btn-secondary" style="width:auto;padding:6px 12px;margin-top:0">✕ Fermer</button>
+      </div>
+      <input type="search" id="m-help-search" placeholder="🔍 Rechercher (QR code, Tailscale, tampon, dossier, filtre)..." style="margin-bottom:12px" />
+      <div id="m-help-list" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px"></div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Un problème ou une suggestion d'évolution ?</div>
+        <a class="btn btn-primary" href="https://loul43210.github.io/lumina-photos/#ideas" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center">💡 Ouvrir la Boîte à Idées Albéor</a>
+        <a class="btn btn-secondary" href="https://loul43210.github.io/lumina-photos/tutoriel.html" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center">📖 Voir le tutoriel imagé complet</a>
+      </div>
+    </div>
   </div>
 
   <!-- AUTOMATIC ANDROID APK UPDATE BANNER -->
@@ -344,7 +364,7 @@
         <button class="btn btn-secondary" id="btn-check-apk-update" style="margin-top:0">🔄 Vérifier MAJ</button>
         <a class="btn btn-primary" id="btn-mobile-site-link" href="#" target="_blank" rel="noopener" style="margin-top:0;text-align:center;text-decoration:none;display:none">🌐 Ouvrir le site</a>
       </div>
-      <div class="log" id="apk-ver-log">Version installée : v2.1.0</div>
+      <div class="log" id="apk-ver-log">Version installée : v2.2.0</div>
     </div>
 
     
@@ -363,7 +383,7 @@
       <div class="guide">
         <strong>Application :</strong> Albéor Mobile (Android)<br/>
         <strong>Éditeur :</strong> Claude Mahinc (Loul43210)<br/>
-        <strong>Version :</strong> v2.1.0<br/>
+        <strong>Version :</strong> v2.2.0<br/>
         <strong>Mise en service :</strong> 30 décembre 2026<br/>
         <strong>Dernière MAJ :</strong> 31 décembre 2026<br/>
         <strong>Site officiel :</strong> <a href="https://loul43210.github.io/lumina-photos" target="_blank">loul43210.github.io/lumina-photos</a><br/>
@@ -1046,8 +1066,34 @@
       if (list.length) stageFilesForUpload(list);
     });
 
-    const MOBILE_VERSION = '2.1.0';
+    const MOBILE_VERSION = '2.2.0';
     const DEFAULT_SITE_URL = 'https://loul43210.github.io/lumina-photos';
+
+    // --- MOBILE SEARCHABLE HELP ---
+    const M_HELP = [
+      { t: '🔗 Appairer son téléphone (QR Code)', k: 'qr code connexion pc adresse jeton', d: 'Ouvrez Albéor PC → Sync Mobile, puis dans Albéor Mobile allez sur Connexion → 📷 Scanner le QR Code. L’adresse, le code secret et le tampon Google Drive sont remplis automatiquement.' },
+      { t: '🖼️ Consulter & télécharger un dossier PC complet', k: 'galerie pc dossier telecharger tout deplier replier', d: 'Dans Galerie PC, appuyez sur « 📁 Tous les dossiers ▾ » pour déplier/replier vos sous-dossiers. Une fois dans un dossier, appuyez sur « ⬇️ Tout télécharger » pour enregistrer toutes ses photos sans limite.' },
+      { t: '📤 Sauvegarder mes photos (filtres & anti-recopie)', k: 'sauvegarder transferer filtre toutes a transferer transferees tout selectionner', d: 'Dans Sauvegarder, choisissez un album, filtrez sur « À transférer », appuyez sur « ☑️ Tout sélectionner » puis « 🚀 Transférer ». Les photos déjà copiées sont topées définitivement (badge vert ✓).' },
+      { t: '🌐 Utiliser en 4G / 5G avec Tailscale', k: 'tailscale vpn 4g 5g internet distance', d: 'Installez Tailscale sur votre PC et sur votre téléphone avec le même compte Google, activez le VPN Tailscale puis rescannez une fois le QR Code dans Albéor PC.' },
+      { t: '☁️ Transférer même quand le PC est éteint (Tampon 14j)', k: 'tampon google drive pc eteint hors ligne', d: 'Configurez le dossier tampon Google Drive dans Albéor PC → Sync Mobile (bloc 4). Si votre PC est éteint, Albéor Mobile dépose les photos dans votre Drive privé et votre PC les importe automatiquement au prochain démarrage.' },
+      { t: '🔄 Mettre à jour Albéor Mobile', k: 'maj mise a jour version apk', d: 'Allez dans Connexion → 🔄 Vérifier MAJ (ou appuyez sur la bannière dorée en haut) pour installer la dernière version sans perdre votre configuration.' },
+    ];
+    function renderMobileHelp(q = '') {
+      const el = $('#m-help-list');
+      if (!el) return;
+      const ql = q.trim().toLowerCase();
+      const items = !ql ? M_HELP : M_HELP.filter((x) => x.t.toLowerCase().includes(ql) || x.d.toLowerCase().includes(ql) || x.k.includes(ql));
+      el.innerHTML = items.length
+        ? items.map((x) => `<div class="card" style="margin-bottom:0"><h2 style="font-size:14px;margin-bottom:5px">${x.t}</h2><div style="font-size:12.5px;color:var(--muted);line-height:1.5">${x.d}</div></div>`).join('')
+        : '<div style="text-align:center;color:var(--muted);padding:20px;font-size:13px">Aucun résultat. Ouvrez la Boîte à Idées ci-dessous !</div>';
+    }
+    $('#btn-m-help')?.addEventListener('click', () => {
+      $('#m-help-search').value = '';
+      renderMobileHelp('');
+      $('#m-help-modal').style.display = 'block';
+    });
+    $('#btn-m-help-close')?.addEventListener('click', () => ($('#m-help-modal').style.display = 'none'));
+    $('#m-help-search')?.addEventListener('input', (e) => renderMobileHelp(e.target.value));
 
     // Collapsible PC folder tree on Android (with Expand/Collapse All + chevron only on folders with subfolders)
     let mobCollapsed = new Set();
