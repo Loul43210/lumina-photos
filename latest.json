@@ -1,15 +1,25 @@
 {
   "windows": {
-    "version": "1.9.2",
-    "fileName": "Albeor.Setup.1.9.2.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.2.exe"
+    "version": "1.9.4",
+    "fileName": "Albeor.Setup.1.9.4.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.4.exe"
   },
   "android": {
-    "version": "2.0.0",
-    "fileName": "Albeor-Mobile-2.0.0.apk",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.0.0.apk"
+    "version": "2.1.0",
+    "fileName": "Albeor-Mobile-2.1.0.apk",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.1.0.apk"
   },
   "changelog": [
+    {
+      "version": "1.9.4 (PC) & 2.1.0 (Android)",
+      "date": "2026-12-31",
+      "notes": "Bouton 🗑️ pour supprimer un dossier Windows (Corbeille), arborescence de dossiers pliable/dépliable (▾/▸ + Tout replier / Tout déplier sur PC et Android), année 1899 renommée en 'Sans date' avec éditeur de date (date précise ou année seule), et onglet Sync Mobile dans Paramètres."
+    },
+    {
+      "version": "1.9.3 (PC)",
+      "date": "2026-12-31",
+      "notes": "Bouton 🗑️ au survol des dossiers Windows dans la barre latérale pour envoyer un dossier vide (ou non) à la Corbeille Windows en 1 clic avec confirmation."
+    },
     {
       "version": "1.9.2 (PC)",
       "date": "2026-12-31",
