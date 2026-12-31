@@ -1,8 +1,8 @@
 {
   "windows": {
-    "version": "1.9.5",
-    "fileName": "Albeor.Setup.1.9.5.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.5.exe"
+    "version": "1.9.6",
+    "fileName": "Albeor.Setup.1.9.6.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.6.exe"
   },
   "android": {
     "version": "2.1.0",
@@ -10,6 +10,11 @@
     "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.1.0.apk"
   },
   "changelog": [
+    {
+      "version": "1.9.6 (PC)",
+      "date": "2026-12-31",
+      "notes": "Filtre direct dans la photothèque : Toutes / ✓ Analysées / ⏳ À analyser (compatible avec dossiers, années et Tout sélectionner), et synchronisation du tampon Google Drive déclenchée aussi par le bouton ↻ en haut à droite."
+    },
     {
       "version": "1.9.5 (PC)",
       "date": "2026-12-31",
