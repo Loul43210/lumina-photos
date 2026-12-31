@@ -1,8 +1,8 @@
 {
   "windows": {
-    "version": "1.9.6",
-    "fileName": "Albeor.Setup.1.9.6.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.6.exe"
+    "version": "1.9.7",
+    "fileName": "Albeor.Setup.1.9.7.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.7.exe"
   },
   "android": {
     "version": "2.1.0",
@@ -10,6 +10,11 @@
     "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.1.0.apk"
   },
   "changelog": [
+    {
+      "version": "1.9.7 (PC)",
+      "date": "2026-12-31",
+      "notes": "Correctif des miniatures noires (WhatsApp / cache corrompu), bouton 🚀 Analyse complète en haut (Corrompus + Doublons + GPS + Visages avec barre d'avancement globale), glisser-déposer d'un dossier complet vers un autre dossier Windows, et adresse/compte Tailscale affichés clairement dans Sync Mobile."
+    },
     {
       "version": "1.9.6 (PC)",
       "date": "2026-12-31",
