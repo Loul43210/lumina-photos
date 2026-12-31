@@ -1,15 +1,30 @@
 {
   "windows": {
-    "version": "1.9.10",
-    "fileName": "Albeor.Setup.1.9.10.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.10.exe"
+    "version": "1.9.12",
+    "fileName": "Albeor.Setup.1.9.12.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.12.exe"
   },
   "android": {
-    "version": "2.2.0",
-    "fileName": "Albeor-Mobile-2.2.0.apk",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.2.0.apk"
+    "version": "2.3.0",
+    "fileName": "Albeor-Mobile-2.3.0.apk",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.3.0.apk"
   },
   "changelog": [
+    {
+      "version": "1.9.12 (PC) & 2.3.0 (Android / iOS)",
+      "date": "2026-12-31",
+      "notes": "Bouton 📣 Recommander (message de partage prêt à l'emploi : WhatsApp, SMS, e-mail, Telegram, copier) sur le logiciel, l'appli Android, l'appli iPhone et le site. Correctif de la mise à jour (la fenêtre « ping » ne bloque plus l'installation), sauvegarde portable de la reconnaissance dans le dossier .albeor à côté des photos (restauration automatique sur un nouvel ordinateur), choix de langue (Français par défaut, English, Español, Italiano, Deutsch) dans Paramètres, recherche de personnes."
+    },
+    {
+      "version": "1.9.12 (PC)",
+      "date": "2026-12-31",
+      "notes": "Correctif de la mise à jour (la fenêtre « ping » ne bloque plus l'installation), sauvegarde portable de la reconnaissance dans le dossier .albeor à côté des photos (restauration automatique sur un nouvel ordinateur), choix de langue (Français par défaut, English, Español, Italiano, Deutsch) dans Paramètres, recherche de personnes."
+    },
+    {
+      "version": "1.9.11 (PC)",
+      "date": "2026-12-31",
+      "notes": "Barre de recherche instantanée (sans accent requis) et tri A → Z / nb de photos juste à côté de « Personnes identifiées »."
+    },
     {
       "version": "1.9.10 (PC)",
       "date": "2026-12-31",
