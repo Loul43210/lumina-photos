@@ -198,7 +198,7 @@
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:6px">
-      <button id="btn-m-help" style="background:rgba(255,255,255,0.08);border:1px solid var(--border);color:var(--accent2);border-radius:99px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer">❓ Aide</button>
+      <button id="btn-m-share" data-albeor-share style="background:rgba(255,255,255,0.08);border:1px solid var(--border);color:var(--accent2);border-radius:99px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer;margin-right:4px">📣 Recommander</button><button id="btn-m-help" style="background:rgba(255,255,255,0.08);border:1px solid var(--border);color:var(--accent2);border-radius:99px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer">❓ Aide</button>
       <span class="status-pill" id="conn-pill">Non connecté</span>
     </div>
   </header>
@@ -1132,7 +1132,7 @@
       if (list.length) stageFilesForUpload(list);
     });
 
-    const MOBILE_VERSION = '2.2.0';
+    const MOBILE_VERSION = '2.3.0';
     const DEFAULT_SITE_URL = 'https://loul43210.github.io/lumina-photos';
 
     // --- MOBILE SEARCHABLE HELP ---
@@ -1740,5 +1740,6 @@
 
     checkMobileApkUpdate(true);
   </script>
+<script src="../share.js"></script>
 </body>
 </html>
