@@ -1,8 +1,8 @@
 {
   "windows": {
-    "version": "1.9.0",
-    "fileName": "Albeor.Setup.1.9.0.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.0.exe"
+    "version": "1.9.1",
+    "fileName": "Albeor.Setup.1.9.1.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.1.exe"
   },
   "android": {
     "version": "2.0.0",
@@ -10,6 +10,11 @@
     "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.0.0.apk"
   },
   "changelog": [
+    {
+      "version": "1.9.1 (PC)",
+      "date": "2026-12-31",
+      "notes": "Mise à jour Windows 100 % fluide sans le message 'Albeor est en cours d'utilisation' (fermeture propre avant le lancement de l'installateur), meilleure gestion des redirections Google Drive Tampon et lien direct vers le tutoriel imagé."
+    },
     {
       "version": "1.9.0 (PC) & 2.0.0 (Android)",
       "date": "2026-12-31",
