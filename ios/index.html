@@ -886,40 +886,101 @@
       }
       $('#up-fill').style.width = Math.round((doneCount / files.length) * 100) + '%';
 
+      function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const res = String(reader.result || '');
+            const idx = res.indexOf(',');
+            resolve(idx >= 0 ? res.slice(idx + 1) : res);
+          };
+          reader.onerror = () => reject(new Error('Lecture fichier impossible'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function uploadFileToDriveRelay(f, itemKey) {
+        if (!app.cfg.relayUrl) throw new Error('Dossier tampon Google Drive non configuré');
+        const dataBase64 = await fileToBase64(f);
+        const payload = JSON.stringify({
+          token: app.cfg.token || '',
+          action: 'upload',
+          fileName: f.name || 'photo.jpg',
+          mimeType: f.type || 'image/jpeg',
+          dataBase64,
+          clientKey: itemKey,
+          targetFolder,
+          newSubFolder,
+          autoAiScan,
+          deviceName: /iPad|iPhone|iPod/i.test(navigator.userAgent) ? 'iPhone / iPad' : 'Web Mobile',
+        });
+        // text/plain + no-cors évite le preflight OPTIONS bloqué par Google Apps Script dans Safari iOS
+        await fetch(app.cfg.relayUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: payload,
+        });
+      }
+
+      let relaySent = 0;
       let cursor = 0;
       async function uploadWorker() {
         while (cursor < toUpload.length) {
           const item = toUpload[cursor++];
           const f = item.file;
-          $('#up-log').textContent = `Envoi rapide (4×) : ${doneCount + 1}/${files.length} — ${f.name}...`;
-          const fd = new FormData();
-          fd.append('photo', f, f.name);
-          fd.append('clientKey', item.key);
-          fd.append('targetFolder', targetFolder);
-          fd.append('newSubFolder', newSubFolder);
-          fd.append('autoAiScan', String(autoAiScan));
-          fd.append('deviceName', 'Android');
+          $('#up-log').textContent = `Envoi : ${doneCount + 1}/${files.length} — ${f.name}...`;
+          let uploaded = false;
 
-          try {
-            const res = await fetch(`${app.cfg.url}/api/mobile/upload`, {
-              method: 'POST',
-              headers: { 'X-Lumina-Token': app.cfg.token },
-              body: fd,
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error);
-            markLocalBackedUp(item.key);
-            if (data.skipped) skipped += 1;
-            else sent += 1;
-          } catch {
+          if (app.cfg.url) {
+            const fd = new FormData();
+            fd.append('photo', f, f.name);
+            fd.append('clientKey', item.key);
+            fd.append('targetFolder', targetFolder);
+            fd.append('newSubFolder', newSubFolder);
+            fd.append('autoAiScan', String(autoAiScan));
+            fd.append('deviceName', /iPad|iPhone|iPod/i.test(navigator.userAgent) ? 'iPhone / iPad' : 'Web Mobile');
+            try {
+              const ctrl = new AbortController();
+              const tmr = setTimeout(() => ctrl.abort(), 12000);
+              const res = await fetch(`${app.cfg.url}/api/mobile/upload`, {
+                method: 'POST',
+                headers: { 'X-Lumina-Token': app.cfg.token },
+                body: fd,
+                signal: ctrl.signal,
+              });
+              clearTimeout(tmr);
+              const data = await res.json();
+              if (!res.ok) throw new Error(data.error);
+              markLocalBackedUp(item.key);
+              if (data.skipped) skipped += 1;
+              else sent += 1;
+              uploaded = true;
+            } catch {
+              // PC éteint ou injoignable : on bascule automatiquement vers le tampon Google Drive !
+            }
+          }
+
+          if (!uploaded && app.cfg.relayUrl) {
+            try {
+              $('#up-log').textContent = `☁️ PC éteint — Envoi vers Tampon Google Drive : ${doneCount + 1}/${files.length} — ${f.name}...`;
+              await uploadFileToDriveRelay(f, item.key);
+              markLocalBackedUp(item.key);
+              relaySent += 1;
+              uploaded = true;
+            } catch {
+              errors += 1;
+            }
+          } else if (!uploaded) {
             errors += 1;
           }
+
           doneCount += 1;
           $('#up-fill').style.width = Math.round((doneCount / files.length) * 100) + '%';
         }
       }
 
-      const workers = Array.from({ length: Math.min(4, toUpload.length) }, () => uploadWorker());
+      const workers = Array.from({ length: Math.min(3, toUpload.length) }, () => uploadWorker());
       await Promise.all(workers);
 
       try {
@@ -928,7 +989,12 @@
 
       $('#btn-pick-photos').disabled = false;
       $('#btn-pick-folder').disabled = false;
-      $('#up-log').innerHTML = `✅ Terminé : <strong>${sent}</strong> nouvelle(s) sauvegardée(s), <strong>${skipped}</strong> déjà topée(s) ignorée(s)${errors ? `, <span style="color:var(--err)">${errors} erreur(s)</span>` : ''}.${autoAiScan && sent > 0 ? '<br/>👤 Analyse des visages lancée sur votre PC !' : ''}`;
+      const parts = [];
+      if (sent > 0) parts.push(`<strong>${sent}</strong> envoyée(s) sur le PC`);
+      if (relaySent > 0) parts.push(`<strong>${relaySent}</strong> déposée(s) dans le ☁️ Tampon Google Drive (14j)`);
+      if (skipped > 0) parts.push(`<strong>${skipped}</strong> déjà topée(s) ignorée(s)`);
+      if (errors > 0) parts.push(`<span style="color:var(--err)">${errors} erreur(s)</span>`);
+      $('#up-log').innerHTML = `✅ Terminé : ${parts.join(', ') || 'rien à envoyer'}.${autoAiScan && sent > 0 ? '<br/>👤 Analyse des visages lancée sur votre PC !' : ''}`;
       if (sent > 0) loadMobilePhotos(false);
     }
 
