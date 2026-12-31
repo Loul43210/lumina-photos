@@ -1,15 +1,20 @@
 {
   "windows": {
-    "version": "1.9.8",
-    "fileName": "Albeor.Setup.1.9.8.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.8.exe"
+    "version": "1.9.9",
+    "fileName": "Albeor.Setup.1.9.9.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.9.exe"
   },
   "android": {
-    "version": "2.1.0",
-    "fileName": "Albeor-Mobile-2.1.0.apk",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.1.0.apk"
+    "version": "2.2.0",
+    "fileName": "Albeor-Mobile-2.2.0.apk",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.2.0.apk"
   },
   "changelog": [
+    {
+      "version": "1.9.9 (PC) & 2.2.0 (Android / iOS)",
+      "date": "2026-12-31",
+      "notes": "Centre d'Aide complet avec recherche (PC/Android/iOS), fenêtres de confirmation aux couleurs d'Albéor (déplacement de dossier & annulation de déplacement), réinitialisation du bouton Annuler à la fermeture, double-clic aperçu + bouton « Ouvrir dans Windows » dans Corrompus, onglet 🛠️ Diagnostic des erreurs dans Paramètres, correctif HTTP 500 sur Analyse complète, décodage WebP/HEIC WhatsApp, et tutoriel complet iPhone."
+    },
     {
       "version": "1.9.8 (PC) & Web App iOS",
       "date": "2026-12-31",
