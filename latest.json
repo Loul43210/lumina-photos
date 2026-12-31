@@ -1,8 +1,8 @@
 {
   "windows": {
-    "version": "1.9.9",
-    "fileName": "Albeor.Setup.1.9.9.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.9.exe"
+    "version": "1.9.10",
+    "fileName": "Albeor.Setup.1.9.10.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.10.exe"
   },
   "android": {
     "version": "2.2.0",
@@ -10,6 +10,11 @@
     "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.2.0.apk"
   },
   "changelog": [
+    {
+      "version": "1.9.10 (PC)",
+      "date": "2026-12-31",
+      "notes": "Liste déroulante des noms de personnes classée par ordre alphabétique (A → Z) lors de l'identification des visages."
+    },
     {
       "version": "1.9.9 (PC) & 2.2.0 (Android / iOS)",
       "date": "2026-12-31",
