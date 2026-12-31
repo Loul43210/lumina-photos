@@ -1,8 +1,8 @@
 {
   "windows": {
-    "version": "1.9.4",
-    "fileName": "Albeor.Setup.1.9.4.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.4.exe"
+    "version": "1.9.5",
+    "fileName": "Albeor.Setup.1.9.5.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.5.exe"
   },
   "android": {
     "version": "2.1.0",
@@ -10,6 +10,11 @@
     "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.1.0.apk"
   },
   "changelog": [
+    {
+      "version": "1.9.5 (PC)",
+      "date": "2026-12-31",
+      "notes": "Zoom/dézoom fluide dans la visionneuse (roulette, double-clic, boutons 🔍− / 100% / 🔍+ et déplacement), Tout sélectionner sur TOUT le dossier (même 14 000+ photos) + bouton Sélectionner affichées, et analyse des Doublons ultra-rapide en arrière-plan avec barre de progression et cache instantané."
+    },
     {
       "version": "1.9.4 (PC) & 2.1.0 (Android)",
       "date": "2026-12-31",
