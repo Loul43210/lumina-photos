@@ -502,14 +502,20 @@
   </div>
 
   <script>
-    // --- 4-TAB NAVIGATION ---
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
+    // --- 4-TAB NAVIGATION (WITH URL HASH SUPPORT FROM TUTORIEL PAGE) ---
+    function activateWebsiteTab(target) {
+      if (!document.getElementById(`pane-${target}`)) target = 'pc';
+      document.querySelectorAll('.tab-btn[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === target));
+      document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === `pane-${target}`));
+    }
+    document.querySelectorAll('.tab-btn[data-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === `pane-${target}`));
+        activateWebsiteTab(btn.dataset.tab);
+        history.replaceState(null, '', '#' + btn.dataset.tab);
       });
     });
+    const initHash = (location.hash || '').replace('#', '');
+    if (initHash) activateWebsiteTab(initHash);
 
     // --- LOAD MANIFEST (VERSIONS & CHANGELOG) ---
     async function loadManifest() {
