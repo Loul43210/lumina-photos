@@ -27,11 +27,25 @@
       background: linear-gradient(135deg, var(--accent2), #d48935);
       display: flex; align-items: center; justify-content: center; font-size: 20px; color: #16120c; font-weight: 900;
     }
-    .btn-back {
-      padding: 8px 14px; border-radius: 10px; background: rgba(255,255,255,0.07);
-      border: 1px solid var(--border); color: var(--accent2); text-decoration: none; font-size: 13.5px; font-weight: 700;
+    .pill {
+      padding: 5px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 600;
+      background: rgba(229,169,92,0.16); color: var(--accent2); border: 1px solid rgba(229,169,92,0.35);
     }
-    .btn-back:hover { background: rgba(229,169,92,0.18); }
+    .tabs-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 26px;
+      background: var(--elev); border: 1px solid var(--border); border-radius: 14px; padding: 6px;
+    }
+    .tab-btn {
+      flex: 1; min-width: 145px; padding: 11px 14px; border-radius: 10px; border: none;
+      background: transparent; color: var(--muted); font-size: 14px; font-weight: 700;
+      cursor: pointer; text-decoration: none; transition: all 0.16s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent2), #d48935); color: #16120c;
+      box-shadow: 0 4px 16px rgba(229,169,92,0.25);
+    }
 
     .hero { text-align: center; margin-bottom: 28px; }
     .hero h1 { font-size: clamp(26px, 4vw, 40px); margin-bottom: 10px; }
@@ -96,11 +110,19 @@
         <div class="logo">✦</div>
         <div>
           <div style="font-size:20px;font-weight:800">Albéor</div>
-          <div style="font-size:11.5px;color:var(--muted)">Guide complet &amp; Tutoriel imagé</div>
+          <div style="font-size:11.5px;color:var(--muted)">Photothèque personnelle • Windows &amp; Android</div>
         </div>
       </a>
-      <a class="btn-back" href="./index.html">← Retour aux téléchargements</a>
+      <span class="pill" id="tut-ver-pill">Albéor • Guide complet</span>
     </nav>
+
+    <div class="tabs-bar" role="tablist">
+      <a class="tab-btn" href="./index.html#pc">💻 Logiciel PC</a>
+      <a class="tab-btn" href="./index.html#mobile">📱 Appli Mobile</a>
+      <a class="tab-btn" href="./index.html#ideas">💡 Boîte à Idées</a>
+      <a class="tab-btn" href="./index.html#about">ℹ️ À propos</a>
+      <a class="tab-btn active" href="./tutoriel.html">📖 Tutoriel</a>
+    </div>
 
     <div class="hero">
       <h1>📖 Tutoriel complet <span>Albéor</span></h1>
@@ -313,8 +335,19 @@
     </section>
 
     <footer>
-      Albéor — Tutoriel officiel • <a href="./index.html" style="color:var(--accent2)">Retour au site Albéor</a>
+      Albéor — Tutoriel officiel • <a href="./index.html" style="color:var(--accent2)">Albéor — Photothèque personnelle</a>
     </footer>
   </div>
+  <script>
+    fetch('./latest.json?t=' + Date.now())
+      .then((r) => r.json())
+      .then((d) => {
+        const el = document.getElementById('tut-ver-pill');
+        if (el && d?.windows?.version && d?.android?.version) {
+          el.textContent = `PC v${d.windows.version} • Android v${d.android.version}`;
+        }
+      })
+      .catch(() => {});
+  </script>
 </body>
 </html>
