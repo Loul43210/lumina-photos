@@ -1,64 +1,29 @@
 {
   "windows": {
-    "version": "1.8.0",
-    "fileName": "Lumina.Setup.1.8.0.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina.Setup.1.8.0.exe"
+    "version": "1.9.0",
+    "fileName": "Albeor.Setup.1.9.0.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.0.exe"
   },
   "android": {
-    "version": "1.9.0",
-    "fileName": "Lumina-Mobile-1.9.0.apk",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Lumina-Mobile-1.9.0.apk"
+    "version": "2.0.0",
+    "fileName": "Albeor-Mobile-2.0.0.apk",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.0.0.apk"
   },
   "changelog": [
     {
-      "version": "1.8.0",
-      "date": "2026-12-30",
-      "notes": "Veille discrète de Lumina au démarrage de Windows (icône près de l'horloge pour transférer même fenêtre fermée) + Dossier tampon en ligne Google Drive (conservation 14 jours, synchronisation automatique au lancement de Lumina PC quand le PC était éteint)."
+      "version": "1.9.0 (PC) & 2.0.0 (Android)",
+      "date": "2026-12-31",
+      "notes": "Nouveau nom officiel : Albéor (et Albéor Mobile) ! Toutes vos photos, réglages et visages reconnus sont intégralement conservés lors de la mise à jour. Nouveau site web à 4 onglets avec démonstrations interactives PC et Mobile."
     },
     {
-      "version": "1.7.5",
+      "version": "1.8.0 (PC) & 1.9.0 (Android)",
       "date": "2026-12-30",
-      "notes": "Boutons de rotation directe ↶ et ↷ dans la barre du bas de la visionneuse pour remettre une photo à l'endroit en 1 clic (fait aussi pivoter automatiquement les cadres visages et la miniature)."
+      "notes": "Veille discrète au démarrage de Windows (icône près de l'horloge pour transférer même fenêtre fermée) + Dossier tampon en ligne Google Drive (conservation 14 jours, bascule automatique quand le PC est éteint)."
     },
     {
-      "version": "1.7.4",
+      "version": "1.7.5 (PC) & 1.8.1 (Android)",
       "date": "2026-12-30",
-      "notes": "Correctif de l'erreur 'loadPendingFaces is not defined' lors de l'identification d'une personne depuis la visionneuse."
-    },
-    {
-      "version": "1.7.3",
-      "date": "2026-12-30",
-      "notes": "Création directe de dossiers et sous-dossiers Windows (ex: Noel 2026 ou Noel/2026) dans le panneau « Classer dans Windows » de la visionneuse, avec sélection automatique du nouveau dossier."
-    },
-    {
-      "version": "1.7.2",
-      "date": "2026-12-30",
-      "notes": "Synchronisation instantanée entre la visionneuse et l'onglet Personnes (affiche toujours les propositions à jour au double-clic, disparaît immédiatement dès validation/nommage sans erreur 'Nom de personne requis'), et correctif de chargement d'image dans l'éditeur photo."
-    },
-    {
-      "version": "1.7.1",
-      "date": "2026-12-30",
-      "notes": "Encadrement manuel d'un visage directement sur la photo (bouton ➕ Encadrer un visage) avec découpe automatique de la miniature et apprentissage biométrique 128D, plus barre inférieure de la visionneuse alignée sur une seule ligne."
-    },
-    {
-      "version": "1.7.0",
-      "date": "2026-12-30",
-      "notes": "Éditeur photo intégré (tourner, miroir, rogner/recadrer avec ratios et retouche créative par IA — toujours enregistrée en copie sans jamais écraser l'original), sélection par plage Shift + clic comme dans Windows, double-clic sur la barre des fenêtres pour passer en plein écran, installateur automatique 1-clic avec barre de progression native Windows + redémarrage automatique, double-clic sur tous les visages pour ouvrir la photo en grand, et transfert Android 4× plus rapide."
-    },
-    {
-      "version": "1.6.1",
-      "date": "2026-12-30",
-      "notes": "Double-clic sur un visage à nommer/valider pour ouvrir la photo en grand, affichage du dossier d'origine pendant la reconnaissance faciale, bouton Tout sélectionner / Tout désélectionner (PC & Android), file séquentielle fiable pour la reconnaissance des visages sur les photos reçues depuis Android, et fin des mentions « Analyse IA »."
-    },
-    {
-      "version": "1.6.0",
-      "date": "2026-12-30",
-      "notes": "Correctif affichage des photos PC sur Android (androidScheme http), marges natives Android 15 (zéro chevauchement haut/bas), sauvegarde d'un dossier complet du téléphone + topage permanent anti-recopie."
-    },
-    {
-      "version": "1.5.1",
-      "date": "2026-12-30",
-      "notes": "Barre de progression de mise à jour maintenue visible pendant toute l'installation jusqu'à l'ouverture de la nouvelle fenêtre Lumina."
+      "notes": "Boutons de rotation directe ↶ et ↷ dans la visionneuse, encadrement manuel des visages, création de sous-dossiers Windows en direct, éditeur photo (tourner, rogner, retouche IA en copie), galerie photo native Android avec filtres et téléchargement de dossiers PC sans limite."
     }
   ]
 }
