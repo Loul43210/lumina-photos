@@ -136,6 +136,7 @@
       <a href="#ch-mobile">4. 📱 Connecter son téléphone</a>
       <a href="#ch-tailscale">5. 🌐 Tunnel Internet Tailscale</a>
       <a href="#ch-tampon">6. ☁️ Dossier tampon Google Drive</a>
+      <a href="#ch-iphone">7. 🍎 Utiliser sur iPhone &amp; iPad</a>
     </div>
 
     <!-- CHAPITRE 1 -->
@@ -332,6 +333,54 @@
         C'est dans 99 % des cas que <em>Qui a accès</em> est resté sur <strong>Moi uniquement</strong> (ou que le script a été modifié sans créer un <em>Nouveau déploiement</em>).<br/>
         <strong>Solution rapide :</strong> sur <a href="https://script.google.com" target="_blank" style="color:#ffe2ad">script.google.com</a>, ouvrez votre projet → <strong>Déployer → Gérer les déploiements → icône crayon ✏️</strong> → vérifiez que <em>Qui a accès</em> = <strong>Tout le monde</strong> → <strong>Déployer</strong>, puis copiez la nouvelle URL <code>.../exec</code> dans Albéor PC !
       </div>
+    </section>
+
+    <!-- CHAPITRE 7 -->
+    <section class="chapter" id="ch-iphone">
+      <h2>7. 🍎 Installer et utiliser Albéor sur iPhone &amp; iPad (100 % Gratuit)</h2>
+      <p>Grâce à la Web App <strong>Albéor iOS</strong>, vous pouvez installer Albéor sur l'écran d'accueil de votre iPhone ou iPad <strong>sans App Store ni abonnement</strong>, avec son vrai logo doré et en plein écran !</p>
+      <div class="step-grid">
+        <ol class="steps-ol">
+          <li><strong>Ouvrez Albéor iOS dans Safari</strong><span>Sur votre iPhone ou iPad, ouvrez <strong>Safari</strong> (important : utilisez Safari, pas Chrome) et allez sur <a href="./ios/index.html" style="color:var(--accent2)">loul43210.github.io/lumina-photos/ios/</a>.</span></li>
+          <li><strong>Ajoutez l'icône sur votre écran d'accueil</strong><span>Appuyez sur le bouton <strong>Partager</strong> (carré avec une flèche vers le haut ⬆️ en bas de Safari) → faites défiler et choisissez <strong>« Sur l'écran d'accueil »</strong> → appuyez sur <strong>Ajouter</strong>. L'icône dorée <strong>Albéor</strong> apparaît comme une vraie appli !</span></li>
+          <li><strong>Connectez votre PC (ou le Dossier tampon)</strong><span>Ouvrez l'icône <strong>Albéor</strong> depuis votre écran d'accueil → appuyez sur l'onglet <strong>⚙️ Connexion</strong> :<br/>
+            • <strong>Avec votre PC allumé (Wi-Fi ou 4G/5G via Tailscale) :</strong> copiez l'adresse affichée dans <em>Albéor PC → Sync Mobile</em> (ex: <code>http://100.x.y.z:3848</code>) et le code secret (token).<br/>
+            • <strong>Pour envoyer même PC éteint :</strong> collez l'URL de votre <strong>Dossier tampon Google Drive</strong> (<code>https://script.google.com/macros/s/.../exec</code>).</span></li>
+          <li><strong>Consultez vos photos PC &amp; transférez vos photos iPhone</strong><span>• Onglet <strong>🖥️ Galerie PC :</strong> parcourez tous vos dossiers Windows et enregistrez vos photos dans l'iPhone.<br/>
+            • Onglet <strong>📤 Envoyer :</strong> sélectionnez vos photos depuis la pellicule iPhone, choisissez le dossier Windows de destination et lancez l'envoi (bascule automatique vers le tampon Google Drive si le PC est éteint !).</span></li>
+        </ol>
+        <div class="illus">
+          <svg viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg">
+            <rect width="360" height="250" fill="#0d0f15"/>
+            <rect x="20" y="16" width="142" height="218" rx="20" fill="#151822" stroke="#e5a95c" stroke-width="2"/>
+            <rect x="64" y="24" width="54" height="10" rx="5" fill="#0b0c10"/>
+            <text x="36" y="54" fill="#f5c37f" font-size="10" font-weight="700" font-family="Segoe UI">1. Safari sur iPhone</text>
+            <rect x="32" y="64" width="118" height="72" rx="8" fill="#0e1017" stroke="rgba(255,255,255,0.1)"/>
+            <circle cx="91" cy="92" r="14" fill="#e5a95c"/><text x="85" y="97" fill="#16120c" font-size="14" font-weight="800">✦</text>
+            <text x="64" y="122" fill="#f3f4f7" font-size="9.5" font-weight="700" font-family="Segoe UI">Albéor iOS</text>
+            <rect x="32" y="148" width="118" height="26" rx="6" fill="rgba(229,169,92,0.18)" stroke="#e5a95c"/>
+            <text x="42" y="164" fill="#f5c37f" font-size="9" font-weight="700" font-family="Segoe UI">⬆️ Appuyer Partager</text>
+            <rect x="32" y="184" width="118" height="34" rx="6" fill="#232838"/>
+            <text x="40" y="199" fill="#46c889" font-size="8.5" font-weight="700" font-family="Segoe UI">➕ Sur l'écran</text>
+            <text x="40" y="211" fill="#46c889" font-size="8.5" font-weight="700" font-family="Segoe UI">    d'accueil</text>
+
+            <text x="172" y="130" fill="#f5c37f" font-size="20" font-weight="800">→</text>
+
+            <rect x="198" y="16" width="142" height="218" rx="20" fill="#151822" stroke="#46c889" stroke-width="2"/>
+            <rect x="242" y="24" width="54" height="10" rx="5" fill="#0b0c10"/>
+            <text x="212" y="54" fill="#46c889" font-size="10" font-weight="700" font-family="Segoe UI">2. Appli plein écran</text>
+            <rect x="210" y="66" width="118" height="24" rx="6" fill="#1c2230"/>
+            <text x="220" y="82" fill="#f3f4f7" font-size="9" font-family="Segoe UI">🖥️ PC  •  📤 Envoyer</text>
+            <rect x="210" y="100" width="118" height="58" rx="8" fill="#0e1017"/>
+            <text x="220" y="118" fill="#f5c37f" font-size="8.5" font-weight="700" font-family="Segoe UI">✓ Wi-Fi ou Tailscale</text>
+            <text x="220" y="134" fill="#46c889" font-size="8.5" font-family="Segoe UI">✓ Tampon Drive 14j</text>
+            <text x="220" y="150" fill="#939bb0" font-size="8.5" font-family="Segoe UI">✓ Aide &amp; recherche</text>
+            <rect x="210" y="170" width="118" height="28" rx="8" fill="#e5a95c"/>
+            <text x="224" y="188" fill="#16120c" font-size="9.5" font-weight="700" font-family="Segoe UI">🚀 Envoyer photos</text>
+          </svg>
+        </div>
+      </div>
+      <div class="tip">💡 <strong>Astuce 4G / 5G sur iPhone :</strong> installez gratuitement l'application officielle <strong>Tailscale</strong> depuis l'App Store Apple et connectez-vous avec le même compte Google que votre PC. Vous pourrez consulter vos 55 000+ photos Windows depuis n'importe où !</div>
     </section>
 
     <footer>
