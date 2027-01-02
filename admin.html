@@ -32,6 +32,30 @@
     }
     .btn:hover { border-color: var(--accent); color: var(--accent2); }
     .btn-primary { background: linear-gradient(135deg, var(--accent2), #d98f3a); color: #16120c; border: none; }
+    .btn-link { background: none; border: none; color: var(--accent2); cursor: pointer; font-size: 12.5px; text-decoration: underline; padding: 0; }
+    .auth-box {
+      max-width: 440px; margin: 40px auto; background: var(--card);
+      border: 1px solid rgba(229,169,92,0.35); border-radius: 18px; padding: 28px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .auth-box h1 { font-size: 20px; color: var(--accent2); margin-bottom: 6px; }
+    .auth-box p { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .field input {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0e1017; color: var(--text);
+      font-size: 14px; outline: none;
+    }
+    .field input:focus { border-color: var(--accent); }
+    .msg { min-height: 20px; font-size: 12.5px; margin-top: 10px; }
+    .msg.ok { color: var(--ok); }
+    .msg.err { color: var(--err); }
+    .setup-details {
+      margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
+    }
+    .setup-details summary { cursor: pointer; color: var(--accent2); font-weight: 600; margin-bottom: 8px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px; }
     .kpi {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
@@ -59,7 +83,6 @@
       background: rgba(229,169,92,0.08); border: 1px solid rgba(229,169,92,0.3);
       border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #f6dcb2;
     }
-    .err { color: var(--err); font-size: 13px; }
     @media (max-width: 680px) { .hide-sm { display: none; } }
   </style>
 </head>
@@ -70,69 +93,178 @@
         <div class="logo">✦</div>
         <div>
           <div style="font-size:20px;font-weight:800">Albéor — Admin</div>
-          <div style="font-size:12px;color:var(--muted)">Statistiques en direct • Téléchargements &amp; Retours</div>
+          <div style="font-size:12px;color:var(--muted)">Espace sécurisé • Téléchargements &amp; Retours</div>
         </div>
       </a>
-      <div style="display:flex;gap:8px">
-        <button class="btn btn-primary" id="btn-refresh">↻ Actualiser</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" id="btn-refresh" style="display:none">↻ Actualiser</button>
+        <button class="btn" id="btn-logout" style="display:none">🚪 Déconnexion</button>
         <a class="btn" href="./index.html">← Retour au site</a>
       </div>
     </nav>
 
-    <div class="kpi-grid">
-      <div class="kpi">
-        <span class="kpi-label">Total téléchargements</span>
-        <span class="kpi-val" id="kpi-total">…</span>
-        <span class="kpi-sub" id="kpi-releases-count">Chargement des releases</span>
-      </div>
-      <div class="kpi">
-        <span class="kpi-label">💻 Logiciel Windows (.exe)</span>
-        <span class="kpi-val" id="kpi-win">…</span>
-        <span class="kpi-sub">Compteur réel GitHub Releases</span>
-      </div>
-      <div class="kpi">
-        <span class="kpi-label">📱 Appli Android (.apk)</span>
-        <span class="kpi-val" id="kpi-apk">…</span>
-        <span class="kpi-sub">Compteur réel GitHub Releases</span>
-      </div>
-      <div class="kpi">
-        <span class="kpi-label">💡 Idées &amp; Bugs</span>
-        <span class="kpi-val" id="kpi-issues">…</span>
-        <span class="kpi-sub" id="kpi-issues-open">— ouvert(s)</span>
-      </div>
-    </div>
+    <!-- AUTH SCREEN (SUPABASE AUTH — ZÉRO MOT DE PASSE DANS LE CODE) -->
+    <section id="auth-section" class="auth-box">
+      <h1>🔒 Connexion Administrateur</h1>
+      <p>Authentification sécurisée côté serveur (Supabase Auth) avec réinitialisation réelle par e-mail.</p>
 
-    <div class="card">
-      <h2>
-        <span>📦 Téléchargements par version</span>
-        <span style="font-size:12px;color:var(--muted);font-weight:500" id="last-updated">—</span>
-      </h2>
-      <div id="releases-box" style="color:var(--muted);font-size:13px">Chargement depuis GitHub...</div>
-    </div>
-
-    <div class="card">
-      <h2><span>💡 Derniers retours de la Boîte à Idées</span></h2>
-      <div id="issues-box" style="color:var(--muted);font-size:13px">Chargement depuis GitHub...</div>
-    </div>
-
-    <div class="card">
-      <h2><span>👁️ Nombre de vues du site internet</span></h2>
-      <div class="note">
-        <strong>Info importante :</strong> GitHub Pages ne fournit pas le nombre exact de visiteurs du site via une API publique (contrairement aux téléchargements <code>.exe</code> / <code>.apk</code> ci-dessus, qui sont 100 % réels et exacts).<br/>
-        Pour suivre gratuitement et sans cookies le nombre de vues quotidiennes du site et de la version iPhone, vous pouvez créer un compte gratuit sur <a href="https://www.goatcounter.com" target="_blank" rel="noopener" style="color:var(--accent2)">GoatCounter</a> ou <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener" style="color:var(--accent2)">Cloudflare Web Analytics</a> et coller le petit script de suivi dans <code>index.html</code> — je pourrai vous l'intégrer dès que vous me direz votre choix !
+      <div id="login-view">
+        <div class="field">
+          <label for="auth-email">Identifiant (e-mail)</label>
+          <input type="email" id="auth-email" autocomplete="email" placeholder="votre@email.fr" />
+        </div>
+        <div class="field">
+          <label for="auth-pass">Mot de passe</label>
+          <input type="password" id="auth-pass" autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button class="btn btn-primary" id="btn-login" style="width:100%;padding:11px">Se connecter</button>
+        <div style="text-align:center;margin-top:12px">
+          <button class="btn-link" id="btn-forgot" type="button">Mot de passe oublié ?</button>
+        </div>
       </div>
-    </div>
+
+      <div id="reset-view" style="display:none">
+        <p style="margin-bottom:12px;color:var(--ok)">✓ Lien de réinitialisation validé. Choisissez votre nouveau mot de passe :</p>
+        <div class="field">
+          <label for="new-pass">Nouveau mot de passe (6+ caractères)</label>
+          <input type="password" id="new-pass" autocomplete="new-password" placeholder="Nouveau mot de passe" />
+        </div>
+        <button class="btn btn-primary" id="btn-save-new-pass" style="width:100%;padding:11px">💾 Enregistrer le nouveau mot de passe</button>
+      </div>
+
+      <div class="msg" id="auth-msg"></div>
+
+      <details class="setup-details" id="supabase-setup-details">
+        <summary>⚙️ Configuration Supabase Auth (1 fois)</summary>
+        <p style="margin-bottom:8px;line-height:1.45">
+          Créez un projet gratuit sur <a href="https://supabase.com" target="_blank" rel="noopener" style="color:var(--accent2)">supabase.com</a> → <strong>Authentication → Users → Add user</strong> (ajoutez votre e-mail et votre mot de passe). Désactivez ensuite <em>Allow new users to sign up</em> pour que vous soyez le seul compte !
+        </p>
+        <div class="field">
+          <label for="cfg-sb-url">Project URL (ex: https://xxxx.supabase.co)</label>
+          <input type="text" id="cfg-sb-url" placeholder="https://xxxx.supabase.co" />
+        </div>
+        <div class="field">
+          <label for="cfg-sb-key">Clé publique (anon public key)</label>
+          <input type="text" id="cfg-sb-key" placeholder="eyJhbGci..." />
+        </div>
+        <button class="btn" id="btn-save-sb" type="button" style="width:100%">💾 Enregistrer la configuration</button>
+      </details>
+    </section>
+
+    <!-- DASHBOARD (VISIBLE APRÈS CONNEXION) -->
+    <main id="dashboard-section" style="display:none">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span class="kpi-label">Total téléchargements</span>
+          <span class="kpi-val" id="kpi-total">…</span>
+          <span class="kpi-sub" id="kpi-releases-count">Chargement des releases</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">💻 Logiciel Windows (.exe)</span>
+          <span class="kpi-val" id="kpi-win">…</span>
+          <span class="kpi-sub">Compteur réel GitHub Releases</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">📱 Appli Android (.apk)</span>
+          <span class="kpi-val" id="kpi-apk">…</span>
+          <span class="kpi-sub">Compteur réel GitHub Releases</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">💡 Idées &amp; Bugs</span>
+          <span class="kpi-val" id="kpi-issues">…</span>
+          <span class="kpi-sub" id="kpi-issues-open">— ouvert(s)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>📦 Téléchargements par version</span>
+          <span style="font-size:12px;color:var(--muted);font-weight:500" id="last-updated">—</span>
+        </h2>
+        <div id="releases-box" style="color:var(--muted);font-size:13px">Chargement depuis GitHub...</div>
+      </div>
+
+      <div class="card">
+        <h2><span>💡 Derniers retours de la Boîte à Idées</span></h2>
+        <div id="issues-box" style="color:var(--muted);font-size:13px">Chargement depuis GitHub...</div>
+      </div>
+
+      <div class="card">
+        <h2><span>👁️ Nombre de vues du site internet</span></h2>
+        <div class="note">
+          <strong>Info :</strong> GitHub Pages ne fournit pas le nombre exact de visiteurs via API publique. Pour suivre gratuitement les vues quotidiennes du site et de la version iPhone sans cookies, vous pouvez brancher <a href="https://www.goatcounter.com" target="_blank" rel="noopener" style="color:var(--accent2)">GoatCounter</a> ou <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener" style="color:var(--accent2)">Cloudflare Web Analytics</a>.
+        </div>
+      </div>
+    </main>
   </div>
 
   <script>
+    // Placeholders publics Supabase : à renseigner après création de votre projet gratuit sur supabase.com
+    // (Ne mettez JAMAIS la clé "service_role" ici — uniquement la Project URL et la clé publique "anon".)
+    const DEFAULT_SUPABASE_URL = '';
+    const DEFAULT_SUPABASE_ANON_KEY = '';
+
     const REPO = 'Loul43210/lumina-photos';
+    const LS_SB = 'albeor_admin_sb_cfg';
+    const LS_SESSION = 'albeor_admin_session';
+
+    const $ = (s) => document.querySelector(s);
     const fmtSize = (b) => b > 1048576 ? (b / 1048576).toFixed(1) + ' Mo' : Math.round((b || 0) / 1024) + ' Ko';
     const fmtDate = (iso) => new Date(iso).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+    function getSbConfig() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(LS_SB) || '{}'); } catch {}
+      return {
+        url: (DEFAULT_SUPABASE_URL || saved.url || '').replace(/\/+$/, ''),
+        key: DEFAULT_SUPABASE_ANON_KEY || saved.key || '',
+      };
+    }
+
+    function setAuthMsg(text, type = '') {
+      const el = $('#auth-msg');
+      el.textContent = text;
+      el.className = 'msg ' + type;
+    }
+
+    function showDashboard() {
+      $('#auth-section').style.display = 'none';
+      $('#dashboard-section').style.display = 'block';
+      $('#btn-refresh').style.display = 'inline-block';
+      $('#btn-logout').style.display = 'inline-block';
+      loadStats();
+    }
+
+    function showAuth() {
+      $('#auth-section').style.display = 'block';
+      $('#dashboard-section').style.display = 'none';
+      $('#btn-refresh').style.display = 'none';
+      $('#btn-logout').style.display = 'none';
+    }
+
+    async function sbFetch(path, { method = 'GET', body = null, token = null } = {}) {
+      const cfg = getSbConfig();
+      if (!cfg.url || !cfg.key) {
+        throw new Error('Configurez d’abord votre Project URL et clé publique Supabase ci-dessous.');
+      }
+      const headers = { apikey: cfg.key, 'Content-Type': 'application/json' };
+      if (token) headers.Authorization = `Bearer ${token}`;
+      const res = await fetch(`${cfg.url}${path}`, {
+        method,
+        headers,
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error_description || data.msg || data.message || `Erreur HTTP ${res.status}`);
+      }
+      return data;
+    }
+
     async function loadStats() {
-      const relBox = document.getElementById('releases-box');
-      const issBox = document.getElementById('issues-box');
+      const relBox = $('#releases-box');
+      const issBox = $('#issues-box');
       relBox.textContent = 'Chargement depuis GitHub...';
       issBox.textContent = 'Chargement depuis GitHub...';
       try {
@@ -153,67 +285,151 @@
             if (low.endsWith('.exe')) winDl += c;
             else if (low.endsWith('.apk')) apkDl += c;
             rows.push({
-              tag: r.tag_name,
-              date: r.published_at,
-              name: a.name,
-              isWin: low.endsWith('.exe'),
-              isApk: low.endsWith('.apk'),
-              size: a.size,
-              count: c,
+              tag: r.tag_name, date: r.published_at, name: a.name,
+              isWin: low.endsWith('.exe'), isApk: low.endsWith('.apk'),
+              size: a.size, count: c,
             });
           }
         }
         const maxC = Math.max(1, ...rows.map((x) => x.count));
-        document.getElementById('kpi-total').textContent = totalDl.toLocaleString('fr-FR');
-        document.getElementById('kpi-win').textContent = winDl.toLocaleString('fr-FR');
-        document.getElementById('kpi-apk').textContent = apkDl.toLocaleString('fr-FR');
-        document.getElementById('kpi-releases-count').textContent = `${releases.length} version(s) publiée(s)`;
-        document.getElementById('last-updated').textContent = 'Mis à jour à ' + new Date().toLocaleTimeString('fr-FR');
+        $('#kpi-total').textContent = totalDl.toLocaleString('fr-FR');
+        $('#kpi-win').textContent = winDl.toLocaleString('fr-FR');
+        $('#kpi-apk').textContent = apkDl.toLocaleString('fr-FR');
+        $('#kpi-releases-count').textContent = `${releases.length} version(s) publiée(s)`;
+        $('#last-updated').textContent = 'Mis à jour à ' + new Date().toLocaleTimeString('fr-FR');
 
-        if (!rows.length) {
-          relBox.textContent = 'Aucun fichier de téléchargement trouvé.';
-        } else {
-          relBox.innerHTML = `<table>
-            <thead><tr><th>Version</th><th>Fichier</th><th class="hide-sm">Date</th><th class="hide-sm">Taille</th><th style="width:160px">Téléchargements</th></tr></thead>
-            <tbody>
-              ${rows.map((x) => `<tr>
-                <td><strong>${esc(x.tag)}</strong></td>
-                <td><span class="tag ${x.isWin ? 'tag-win' : x.isApk ? 'tag-apk' : ''}">${x.isWin ? 'PC' : x.isApk ? 'APK' : 'Fichier'}</span> ${esc(x.name)}</td>
-                <td class="hide-sm">${fmtDate(x.date)}</td>
-                <td class="hide-sm">${fmtSize(x.size)}</td>
-                <td><strong>${x.count}</strong><div class="bar-wrap"><div class="bar-fill" style="width:${Math.round((x.count / maxC) * 100)}%"></div></div></td>
-              </tr>`).join('')}
-            </tbody>
-          </table>`;
-        }
+        relBox.innerHTML = !rows.length ? 'Aucun fichier de téléchargement trouvé.' : `<table>
+          <thead><tr><th>Version</th><th>Fichier</th><th class="hide-sm">Date</th><th class="hide-sm">Taille</th><th style="width:160px">Téléchargements</th></tr></thead>
+          <tbody>
+            ${rows.map((x) => `<tr>
+              <td><strong>${esc(x.tag)}</strong></td>
+              <td><span class="tag ${x.isWin ? 'tag-win' : x.isApk ? 'tag-apk' : ''}">${x.isWin ? 'PC' : x.isApk ? 'APK' : 'Fichier'}</span> ${esc(x.name)}</td>
+              <td class="hide-sm">${fmtDate(x.date)}</td>
+              <td class="hide-sm">${fmtSize(x.size)}</td>
+              <td><strong>${x.count}</strong><div class="bar-wrap"><div class="bar-fill" style="width:${Math.round((x.count / maxC) * 100)}%"></div></div></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>`;
 
         if (issRes.ok) {
           const allIss = (await issRes.json()).filter((i) => !i.pull_request);
           const openCount = allIss.filter((i) => i.state === 'open').length;
-          document.getElementById('kpi-issues').textContent = allIss.length;
-          document.getElementById('kpi-issues-open').textContent = `${openCount} ouvert(s)`;
-          if (!allIss.length) {
-            issBox.textContent = 'Aucune idée ou bug soumis pour le moment.';
-          } else {
-            issBox.innerHTML = `<table>
-              <thead><tr><th>Statut</th><th>Titre</th><th class="hide-sm">Date</th></tr></thead>
-              <tbody>
-                ${allIss.map((i) => `<tr>
-                  <td><span class="tag ${i.state === 'open' ? 'tag-open' : 'tag-closed'}">${i.state === 'open' ? 'Ouvert' : 'Résolu'}</span></td>
-                  <td><a href="${esc(i.html_url)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none">${esc(i.title)}</a></td>
-                  <td class="hide-sm">${fmtDate(i.created_at)}</td>
-                </tr>`).join('')}
-              </tbody>
-            </table>`;
-          }
+          $('#kpi-issues').textContent = allIss.length;
+          $('#kpi-issues-open').textContent = `${openCount} ouvert(s)`;
+          issBox.innerHTML = !allIss.length ? 'Aucune idée ou bug soumis pour le moment.' : `<table>
+            <thead><tr><th>Statut</th><th>Titre</th><th class="hide-sm">Date</th></tr></thead>
+            <tbody>
+              ${allIss.map((i) => `<tr>
+                <td><span class="tag ${i.state === 'open' ? 'tag-open' : 'tag-closed'}">${i.state === 'open' ? 'Ouvert' : 'Résolu'}</span></td>
+                <td><a href="${esc(i.html_url)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none">${esc(i.title)}</a></td>
+                <td class="hide-sm">${fmtDate(i.created_at)}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>`;
         }
       } catch (err) {
-        relBox.innerHTML = `<span class="err">Erreur : ${esc(err.message)}</span>`;
+        relBox.innerHTML = `<span class="msg err">Erreur : ${esc(err.message)}</span>`;
       }
     }
 
-    document.getElementById('btn-refresh').addEventListener('click', loadStats);
-    loadStats();
+    // Save Supabase config
+    $('#btn-save-sb').addEventListener('click', () => {
+      const url = $('#cfg-sb-url').value.trim().replace(/\/+$/, '');
+      const key = $('#cfg-sb-key').value.trim();
+      if (!url || !key) return setAuthMsg('Veuillez renseigner la Project URL et la clé publique.', 'err');
+      localStorage.setItem(LS_SB, JSON.stringify({ url, key }));
+      setAuthMsg('✅ Configuration Supabase enregistrée ! Vous pouvez maintenant vous connecter.', 'ok');
+      $('#supabase-setup-details').open = false;
+    });
+
+    // Login
+    async function doLogin() {
+      const email = $('#auth-email').value.trim();
+      const password = $('#auth-pass').value;
+      if (!email || !password) return setAuthMsg('Entrez votre e-mail et votre mot de passe.', 'err');
+      setAuthMsg('Connexion en cours...');
+      try {
+        const data = await sbFetch('/auth/v1/token?grant_type=password', {
+          method: 'POST',
+          body: { email, password },
+        });
+        localStorage.setItem(LS_SESSION, JSON.stringify({ access_token: data.access_token, user: data.user }));
+        setAuthMsg('');
+        showDashboard();
+      } catch (err) {
+        setAuthMsg('❌ ' + err.message, 'err');
+      }
+    }
+    $('#btn-login').addEventListener('click', doLogin);
+    $('#auth-pass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+
+    // Forgot password -> real reset email via Supabase Auth!
+    $('#btn-forgot').addEventListener('click', async () => {
+      const email = $('#auth-email').value.trim();
+      if (!email) return setAuthMsg('Saisissez d’abord votre adresse e-mail ci-dessus.', 'err');
+      setAuthMsg('Envoi de l’e-mail de réinitialisation...');
+      try {
+        const redirectTo = location.origin + location.pathname;
+        await sbFetch('/auth/v1/recover', {
+          method: 'POST',
+          body: { email, redirect_to: redirectTo },
+        });
+        setAuthMsg(`✅ Un e-mail de réinitialisation a été envoyé à ${email} (pensez à vérifier les courriers indésirables).`, 'ok');
+      } catch (err) {
+        setAuthMsg('❌ ' + err.message, 'err');
+      }
+    });
+
+    // Recovery token returned from reset email link (#access_token=...&type=recovery)
+    let recoveryToken = null;
+    const hashParams = new URLSearchParams(location.hash.replace(/^#/, ''));
+    if (hashParams.get('type') === 'recovery' && hashParams.get('access_token')) {
+      recoveryToken = hashParams.get('access_token');
+      $('#login-view').style.display = 'none';
+      $('#reset-view').style.display = 'block';
+    }
+    $('#btn-save-new-pass').addEventListener('click', async () => {
+      const pw = $('#new-pass').value;
+      if (pw.length < 6) return setAuthMsg('Le mot de passe doit contenir au moins 6 caractères.', 'err');
+      try {
+        await sbFetch('/auth/v1/user', {
+          method: 'PUT',
+          token: recoveryToken,
+          body: { password: pw },
+        });
+        history.replaceState(null, '', location.pathname);
+        $('#reset-view').style.display = 'none';
+        $('#login-view').style.display = 'block';
+        setAuthMsg('✅ Mot de passe mis à jour ! Vous pouvez vous connecter.', 'ok');
+      } catch (err) {
+        setAuthMsg('❌ ' + err.message, 'err');
+      }
+    });
+
+    // Logout & Refresh
+    $('#btn-logout').addEventListener('click', () => {
+      localStorage.removeItem(LS_SESSION);
+      showAuth();
+      setAuthMsg('Vous êtes déconnecté.', 'ok');
+    });
+    $('#btn-refresh').addEventListener('click', loadStats);
+
+    // Init
+    const cfg = getSbConfig();
+    $('#cfg-sb-url').value = cfg.url;
+    $('#cfg-sb-key').value = cfg.key;
+    if (!cfg.url || !cfg.key) $('#supabase-setup-details').open = true;
+
+    if (!recoveryToken) {
+      try {
+        const s = JSON.parse(localStorage.getItem(LS_SESSION) || 'null');
+        if (s?.access_token) {
+          sbFetch('/auth/v1/user', { token: s.access_token })
+            .then(() => showDashboard())
+            .catch(() => { localStorage.removeItem(LS_SESSION); showAuth(); });
+        }
+      } catch {}
+    }
   </script>
 </body>
 </html>
