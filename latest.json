@@ -1,8 +1,8 @@
 {
   "windows": {
-    "version": "1.9.16",
-    "fileName": "Albeor.Setup.1.9.16.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.16.exe"
+    "version": "1.9.17",
+    "fileName": "Albeor.Setup.1.9.17.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.17.exe"
   },
   "android": {
     "version": "2.3.0",
@@ -10,6 +10,11 @@
     "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.3.0.apk"
   },
   "changelog": [
+    {
+      "version": "1.9.17 (PC)",
+      "date": "2027-01-02",
+      "notes": "Correctif définitif du bandeau d'installation Windows (windowsHide:false, journal immédiat, attente de confirmation de démarrage avant fermeture). Nouvelle barre de menus compacte en haut (Site web, Recommander, Paramètres, Aide, À propos) pour libérer la barre latérale des dossiers. Support étendu de tous les formats photo usuels via Windows WIC (HEIC/HEIF, BMP, JXL, JFIF et formats RAW reflex DNG/CR2/CR3/NEF/ARW/RW2/ORF/RAF/PEF)."
+    },
     {
       "version": "1.9.16 (PC)",
       "date": "2027-01-02",
