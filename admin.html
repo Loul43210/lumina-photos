@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Albéor — Espace Admin &amp; Statistiques</title>
+  <style>
+    :root {
+      --bg: #0b0c10; --card: #151822; --elev: #1b2030;
+      --border: rgba(255,255,255,0.09); --text: #f3f4f7; --muted: #939bb0;
+      --accent: #e5a95c; --accent2: #f5c37f; --ok: #46c889; --err: #ef5b5b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 12% 0%, #241b12 0%, var(--bg) 52%);
+      color: var(--text); min-height: 100vh; line-height: 1.5;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 26px 20px 64px; }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent2), #c97f2e);
+      color: #16120c; font-size: 22px; font-weight: 800;
+      display: grid; place-items: center; box-shadow: 0 6px 20px rgba(229,169,92,0.35);
+    }
+    .btn {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--elev); color: var(--text); text-decoration: none;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent2); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent2), #d98f3a); color: #16120c; border: none; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .kpi-label { font-size: 12.5px; color: var(--muted); }
+    .kpi-val { font-size: 30px; font-weight: 800; color: var(--accent2); }
+    .kpi-sub { font-size: 12px; color: var(--ok); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; margin-bottom: 20px;
+    }
+    .card h2 { font-size: 17px; color: var(--accent2); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    .bar-wrap { width: 100%; height: 8px; border-radius: 99px; background: #0e1017; overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 99px; }
+    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+    .tag-win { background: rgba(96,165,250,0.18); color: #93c5fd; }
+    .tag-apk { background: rgba(70,200,137,0.18); color: var(--ok); }
+    .tag-open { background: rgba(229,169,92,0.18); color: var(--accent2); }
+    .tag-closed { background: rgba(70,200,137,0.18); color: var(--ok); }
+    .note {
+      background: rgba(229,169,92,0.08); border: 1px solid rgba(229,169,92,0.3);
+      border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #f6dcb2;
+    }
+    .err { color: var(--err); font-size: 13px; }
+    @media (max-width: 680px) { .hide-sm { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./index.html">
+        <div class="logo">✦</div>
+        <div>
+          <div style="font-size:20px;font-weight:800">Albéor — Admin</div>
+          <div style="font-size:12px;color:var(--muted)">Statistiques en direct • Téléchargements &amp; Retours</div>
+        </div>
+      </a>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary" id="btn-refresh">↻ Actualiser</button>
+        <a class="btn" href="./index.html">← Retour au site</a>
+      </div>
+    </nav>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <span class="kpi-label">Total téléchargements</span>
+        <span class="kpi-val" id="kpi-total">…</span>
+        <span class="kpi-sub" id="kpi-releases-count">Chargement des releases</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">💻 Logiciel Windows (.exe)</span>
+        <span class="kpi-val" id="kpi-win">…</span>
+        <span class="kpi-sub">Compteur réel GitHub Releases</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">📱 Appli Android (.apk)</span>
+        <span class="kpi-val" id="kpi-apk">…</span>
+        <span class="kpi-sub">Compteur réel GitHub Releases</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">💡 Idées &amp; Bugs</span>
+        <span class="kpi-val" id="kpi-issues">…</span>
+        <span class="kpi-sub" id="kpi-issues-open">— ouvert(s)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>📦 Téléchargements par version</span>
+        <span style="font-size:12px;color:var(--muted);font-weight:500" id="last-updated">—</span>
+      </h2>
+      <div id="releases-box" style="color:var(--muted);font-size:13px">Chargement depuis GitHub...</div>
+    </div>
+
+    <div class="card">
+      <h2><span>💡 Derniers retours de la Boîte à Idées</span></h2>
+      <div id="issues-box" style="color:var(--muted);font-size:13px">Chargement depuis GitHub...</div>
+    </div>
+
+    <div class="card">
+      <h2><span>👁️ Nombre de vues du site internet</span></h2>
+      <div class="note">
+        <strong>Info importante :</strong> GitHub Pages ne fournit pas le nombre exact de visiteurs du site via une API publique (contrairement aux téléchargements <code>.exe</code> / <code>.apk</code> ci-dessus, qui sont 100 % réels et exacts).<br/>
+        Pour suivre gratuitement et sans cookies le nombre de vues quotidiennes du site et de la version iPhone, vous pouvez créer un compte gratuit sur <a href="https://www.goatcounter.com" target="_blank" rel="noopener" style="color:var(--accent2)">GoatCounter</a> ou <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener" style="color:var(--accent2)">Cloudflare Web Analytics</a> et coller le petit script de suivi dans <code>index.html</code> — je pourrai vous l'intégrer dès que vous me direz votre choix !
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REPO = 'Loul43210/lumina-photos';
+    const fmtSize = (b) => b > 1048576 ? (b / 1048576).toFixed(1) + ' Mo' : Math.round((b || 0) / 1024) + ' Ko';
+    const fmtDate = (iso) => new Date(iso).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    async function loadStats() {
+      const relBox = document.getElementById('releases-box');
+      const issBox = document.getElementById('issues-box');
+      relBox.textContent = 'Chargement depuis GitHub...';
+      issBox.textContent = 'Chargement depuis GitHub...';
+      try {
+        const [relRes, issRes] = await Promise.all([
+          fetch(`https://api.github.com/repos/${REPO}/releases?per_page=50`),
+          fetch(`https://api.github.com/repos/${REPO}/issues?state=all&per_page=30`),
+        ]);
+        if (!relRes.ok) throw new Error(`GitHub Releases HTTP ${relRes.status}`);
+        const releases = await relRes.json();
+
+        let totalDl = 0, winDl = 0, apkDl = 0;
+        const rows = [];
+        for (const r of releases) {
+          for (const a of (r.assets || [])) {
+            const c = Number(a.download_count || 0);
+            totalDl += c;
+            const low = (a.name || '').toLowerCase();
+            if (low.endsWith('.exe')) winDl += c;
+            else if (low.endsWith('.apk')) apkDl += c;
+            rows.push({
+              tag: r.tag_name,
+              date: r.published_at,
+              name: a.name,
+              isWin: low.endsWith('.exe'),
+              isApk: low.endsWith('.apk'),
+              size: a.size,
+              count: c,
+            });
+          }
+        }
+        const maxC = Math.max(1, ...rows.map((x) => x.count));
+        document.getElementById('kpi-total').textContent = totalDl.toLocaleString('fr-FR');
+        document.getElementById('kpi-win').textContent = winDl.toLocaleString('fr-FR');
+        document.getElementById('kpi-apk').textContent = apkDl.toLocaleString('fr-FR');
+        document.getElementById('kpi-releases-count').textContent = `${releases.length} version(s) publiée(s)`;
+        document.getElementById('last-updated').textContent = 'Mis à jour à ' + new Date().toLocaleTimeString('fr-FR');
+
+        if (!rows.length) {
+          relBox.textContent = 'Aucun fichier de téléchargement trouvé.';
+        } else {
+          relBox.innerHTML = `<table>
+            <thead><tr><th>Version</th><th>Fichier</th><th class="hide-sm">Date</th><th class="hide-sm">Taille</th><th style="width:160px">Téléchargements</th></tr></thead>
+            <tbody>
+              ${rows.map((x) => `<tr>
+                <td><strong>${esc(x.tag)}</strong></td>
+                <td><span class="tag ${x.isWin ? 'tag-win' : x.isApk ? 'tag-apk' : ''}">${x.isWin ? 'PC' : x.isApk ? 'APK' : 'Fichier'}</span> ${esc(x.name)}</td>
+                <td class="hide-sm">${fmtDate(x.date)}</td>
+                <td class="hide-sm">${fmtSize(x.size)}</td>
+                <td><strong>${x.count}</strong><div class="bar-wrap"><div class="bar-fill" style="width:${Math.round((x.count / maxC) * 100)}%"></div></div></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>`;
+        }
+
+        if (issRes.ok) {
+          const allIss = (await issRes.json()).filter((i) => !i.pull_request);
+          const openCount = allIss.filter((i) => i.state === 'open').length;
+          document.getElementById('kpi-issues').textContent = allIss.length;
+          document.getElementById('kpi-issues-open').textContent = `${openCount} ouvert(s)`;
+          if (!allIss.length) {
+            issBox.textContent = 'Aucune idée ou bug soumis pour le moment.';
+          } else {
+            issBox.innerHTML = `<table>
+              <thead><tr><th>Statut</th><th>Titre</th><th class="hide-sm">Date</th></tr></thead>
+              <tbody>
+                ${allIss.map((i) => `<tr>
+                  <td><span class="tag ${i.state === 'open' ? 'tag-open' : 'tag-closed'}">${i.state === 'open' ? 'Ouvert' : 'Résolu'}</span></td>
+                  <td><a href="${esc(i.html_url)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none">${esc(i.title)}</a></td>
+                  <td class="hide-sm">${fmtDate(i.created_at)}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>`;
+          }
+        }
+      } catch (err) {
+        relBox.innerHTML = `<span class="err">Erreur : ${esc(err.message)}</span>`;
+      }
+    }
+
+    document.getElementById('btn-refresh').addEventListener('click', loadStats);
+    loadStats();
+  </script>
+</body>
+</html>
