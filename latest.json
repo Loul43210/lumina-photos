@@ -1,8 +1,8 @@
 {
   "windows": {
-    "version": "1.9.18",
-    "fileName": "Albeor.Setup.1.9.18.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.18.exe"
+    "version": "1.9.19",
+    "fileName": "Albeor.Setup.1.9.19.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.19.exe"
   },
   "android": {
     "version": "2.3.0",
@@ -10,6 +10,11 @@
     "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.3.0.apk"
   },
   "changelog": [
+    {
+      "version": "1.9.19 (PC)",
+      "date": "2027-01-02",
+      "notes": "Réparation de photos en arrière-plan avec barre d'avancement en direct (sans limite de 200 fichiers, bouton Arrêter), badge ✓ Réparée / ✕ Échec sur chaque ligne traitée, bouton 🗑️ Corbeille remplaçant la clé 🔧 dès qu'un fichier est traité (utilisable immédiatement pendant que les autres se réparent), icônes alignées sur 1 ligne, et nouveau mécanisme de mise à jour natif Electron shell.openPath() (0 ms, vraie barre Windows NSIS et relancement automatique)."
+    },
     {
       "version": "1.9.18 (PC)",
       "date": "2027-01-02",
