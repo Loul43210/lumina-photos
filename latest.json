@@ -1,8 +1,8 @@
 {
   "windows": {
-    "version": "1.9.17",
-    "fileName": "Albeor.Setup.1.9.17.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.17.exe"
+    "version": "1.9.18",
+    "fileName": "Albeor.Setup.1.9.18.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.18.exe"
   },
   "android": {
     "version": "2.3.0",
@@ -10,6 +10,11 @@
     "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.3.0.apk"
   },
   "changelog": [
+    {
+      "version": "1.9.18 (PC)",
+      "date": "2027-01-02",
+      "notes": "Nouveau module de réparation de photos corrompues (onglet Corrompus → 🔧 Réparer) : tente 3 méthodes (Sharp tolérant, codec natif Windows WIC, extraction miniature EXIF) en enregistrant toujours une copie propre dans un sous-dossier « Réparées » sans jamais modifier l'original."
+    },
     {
       "version": "1.9.17 (PC)",
       "date": "2027-01-02",
