@@ -1,8 +1,8 @@
 {
   "windows": {
-    "version": "1.9.15",
-    "fileName": "Albeor.Setup.1.9.15.exe",
-    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.15.exe"
+    "version": "1.9.16",
+    "fileName": "Albeor.Setup.1.9.16.exe",
+    "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor.Setup.1.9.16.exe"
   },
   "android": {
     "version": "2.3.0",
@@ -10,6 +10,11 @@
     "downloadUrl": "https://github.com/Loul43210/lumina-photos/releases/latest/download/Albeor-Mobile-2.3.0.apk"
   },
   "changelog": [
+    {
+      "version": "1.9.16 (PC)",
+      "date": "2027-01-02",
+      "notes": "Décodage natif Windows des photos iPhone HEIC/HEIF (miniatures et plein écran avec mise en cache instantanée), barre de tri dans Doublons & Corrompus, badge Doublons mis à jour automatiquement après suppression, comparateur côte à côte 2 colonnes corrigé, tri de l'arborescence des dossiers corrigé (ex: Adeline / GROSSESSE), et erreurs de format non supporté journalisées silencieusement dans Diagnostic."
+    },
     {
       "version": "1.9.15 (PC)",
       "date": "2027-01-02",
